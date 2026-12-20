@@ -41,4 +41,4 @@ film:
     tekst: "AI vertaalt de offerte. Opnieuw opmaken hoeft niet."
 ---
 
-Mijn eigen bedrijf was de eerste opdracht: offertes, klanten, mail en facturen zaten in losse programma's. Ik bracht ze samen in Operatie Kopwerk. AI schrijft nu een eerste antwoord op een mail en ik lees het na en stuur bij voordat ik het verstuur.
+Offertes, klanten, mail en facturen zaten bij mij in losse programma's. In Operatie Kopwerk staan ze bij elkaar. AI schrijft een eerste antwoord op een mail, ik lees het na en pas het aan.

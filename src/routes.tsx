@@ -74,7 +74,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       meta: {
         path: '/werk',
         title: 'Wat ik maakte · Studio Kopwerk',
-        description: 'Een duidelijker portaal voor XLABS, de opstelling voor mijn voetbalclub en één plek voor mijn eigen bedrijfswerk.',
+        description: 'Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.',
         noindex: shown.every((project) => project.draft),
       },
       Page: Werk,

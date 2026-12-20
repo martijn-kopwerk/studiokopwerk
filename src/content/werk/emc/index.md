@@ -1,5 +1,5 @@
 ---
-titel: "Een EMC dat een leidinggevende in één oogopslag begrijpt"
+titel: "Scores die een leidinggevende in één oogopslag begrijpt"
 klant: "XLABS"
 sector: "Digitale werkplek"
 datum: 2026-12-15
