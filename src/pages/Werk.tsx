@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { projects } from '../lib/projects';
 import { Typography } from '../components/ui/Typography';
-import { ProjectBody, ProjectMeta, ProjectRekenhulp, ProjectShow, ProjectStat, ProjectText } from '../components/werk/ProjectCard';
+import { ProjectBody, ProjectMeta, ProjectQuotes, ProjectRekenhulp, ProjectShow, ProjectStat, ProjectSteps, ProjectText } from '../components/werk/ProjectCard';
 import { Tekentafel } from '../components/werk/Tekentafel';
 import { useAmberDot } from '../hooks/useAmberDot';
 import { cn } from '../lib/utils';
@@ -77,7 +77,7 @@ export function Werk() {
           </h1>
         </div>
         <Typography variant="body" className="max-w-md tracking-wide-sm text-pretty">
-          Een duidelijker portaalontwerp voor XLABS, een opstelling voor mijn voetbalclub en minder losse programma’s voor mijn eigen bedrijf.
+          Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.
         </Typography>
       </div>
 
@@ -101,6 +101,8 @@ export function Werk() {
               <ProjectMeta project={single} />
             </div>
             <ProjectText project={single} />
+            <ProjectSteps project={single} />
+            <ProjectQuotes project={single} />
             <ProjectStat project={single} className="mt-4" />
             <ProjectRekenhulp project={single} />
           </div>
@@ -239,7 +241,7 @@ export function Werk() {
             Op de tekentafel
           </h2>
           <p className="text-base leading-relaxed tracking-wide-sm text-slate-700 dark:text-slate-300 text-pretty">
-            Ik werk op dit moment aan nieuwe opdrachten en sta open voor leuke nieuwe klussen. Heb je iets dat eenvoudiger, mooier of sneller kan? Vertel me wat je wilt aanpakken.
+            Ik heb ruimte voor een nieuwe opdracht. Loopt er bij jou iets steeds vast? Dan kijk ik graag mee.
           </p>
         </div>
       </section>

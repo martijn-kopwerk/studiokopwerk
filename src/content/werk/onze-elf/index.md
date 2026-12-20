@@ -31,4 +31,4 @@ film:
     tekst: "De opstelling gaat als plaatje in de clubkleuren naar het hele team."
 ---
 
-Voor mijn voetbalclub maakte ik Onze Elf. De teamleider geeft aan wie er is, Onze Elf doet een voorstel voor de opstelling en de teamleider beslist wie waar speelt. Daarna gaat de opstelling als plaatje naar het hele team. Onze Elf is nu in de testfase.
+Voor mijn voetbalclub maakte ik Onze Elf. Het doet een voorstel voor de opstelling op basis van wie er is en de teamleider beslist wie waar speelt. Onze Elf is nu in de testfase.

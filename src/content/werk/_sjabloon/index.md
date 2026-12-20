@@ -22,6 +22,13 @@ concept: true               # alleen zichtbaar in previews; haal weg om te publi
 # filmpje:                  # optioneel, naast film: de film als één stil filmpje (zonder geluid), tekst in beeld
 #   liggend: ./film.webm    # 16:9, met film.mp4 ernaast
 #   staand: ./film-staand.webm  # 4:5 voor telefoons, met film-staand.mp4 ernaast
+# verloop:                 # optioneel, naast een beeld: hoogstens drie stappen van hoe het ging
+#   - wanneer: "[Oktober]"
+#     wat: "[De vraag]"
+# citaten:                 # optioneel, naast een beeld: hoogstens twee citaten, alleen met akkoord van de spreker
+#   - citaat: "[Letterlijk wat de klant zei]"
+#     naam: "[Naam]"
+#     rol: "[Rol]"          # optioneel
 #
 # citaat: "[Eén zin van de klant]"
 # naam: "[Naam]"
