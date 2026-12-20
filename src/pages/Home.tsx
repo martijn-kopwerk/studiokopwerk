@@ -1,3 +1,5 @@
+import { Proefversie } from '../components/Proefversie';
+import { projects } from '../lib/projects';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Typography } from '../components/ui/Typography';
 import { NextLink } from '../components/ui/NextLink';
@@ -61,9 +63,9 @@ export function Home() {
       {/* The visitor's question leads. Projects have their own page and are never selected here automatically. */}
       <section
         aria-labelledby="hero-title"
-        className="sm:pl-14 pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20"
+        className="sm:pl-14 pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20 grid lg:grid-cols-2 items-center gap-10 lg:gap-14"
       >
-        <div className="flex flex-col items-start text-left">
+        <div className="flex flex-col min-w-0 items-start text-left">
           <div className="w-full max-w-4xl flex flex-col items-start gap-5 sm:gap-6 motion-safe:animate-rise [--rise-from:12px]">
             <Typography variant="eyebrow" as="p">
               Studio Kopwerk
@@ -71,7 +73,7 @@ export function Home() {
             <h1
               id="hero-title"
               tabIndex={-1}
-              className="font-display font-normal text-5xl sm:text-7xl xl:text-8xl tracking-display leading-[1.05] text-slate-900 dark:text-white text-balance outline-none"
+              className="font-display font-normal text-5xl sm:text-7xl lg:text-[clamp(4.5rem,7vw,6rem)] tracking-display leading-[1.05] text-slate-900 dark:text-white text-balance outline-none"
             >
               Zien wat wérkt
               {/* The full stop is the amber dot. It stays in the text (selectable, read aloud) and is drawn by the dot. */}
@@ -93,10 +95,10 @@ export function Home() {
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Een duidelijkere website, een prettiger portaal of minder werk met de hand. Ik maak met AI een proefversie die je zelf kunt proberen.
+                Je weet dat iets slimmer kan. Maar hoe dan?
               </Typography>
               <Typography variant="sublead" className="max-w-2xl text-pretty">
-                Voor ondernemers die goed zijn in hun vak en het digitale eromheen eenvoudiger willen maken. Je hoeft zelf niets van techniek te weten.
+                Laat me zien hoe je werkt. Of je nu een duidelijkere website wilt, een prettiger portaal of minder wilt overtypen, ik maak met AI een proefversie die je zelf kunt proberen.
               </Typography>
             </div>
           </div>
@@ -106,9 +108,16 @@ export function Home() {
 
           <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
             <ContactButton />
-            <NextLink href="/aanpak">Bekijk wat je krijgt</NextLink>
+            <a href="#proberen" className="text-sm font-medium text-slate-800 dark:text-slate-200 hover:underline underline-offset-4"
+              onClick={event => {
+                event.preventDefault();
+                const demo = document.getElementById('proberen');
+                demo?.scrollIntoView({ block: 'center' });
+                demo?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus({ preventScroll: true });
+              }}>Probeer het zelf ↓</a>
           </div>
         </div>
+        <Proefversie />
       </section>
 
       {/* Recognition and an explorable possibility first; then the maker and how to begin. */}
@@ -123,9 +132,18 @@ export function Home() {
         markerRef={stop(STOP.knelt)}
       >
         <p>
-          Waar gaat tijd verloren of lopen mensen vast? Ik kijk hoe je werkt en bedenk wat eenvoudiger kan. Met AI maak ik een proefversie waarmee je kunt ervaren of die aanpak helpt.
+          Vaak zit het in iets wat je al jaren zo doet. Je tikt dezelfde gegevens twee keer in. Of je legt elke week uit waar iets staat. Herken je een van deze situaties?
         </p>
       </Block>
+
+      {projects.some(project => project.slug === 'emc') && (
+        <section className="sm:ml-14 my-10 sm:my-16 max-w-2xl" aria-labelledby="xlabs">
+          <Typography variant="eyebrow" as="p">Uit mijn werk voor XLABS</Typography>
+          <Typography variant="h2" as="h2" id="xlabs" className="mt-3">Wat zegt zo’n score nou eigenlijk?</Typography>
+          <p className={cn(prose, 'my-5')}>Als leidinggevende wil je weten waarom een score daalt. Waar lopen je mensen tegenaan? Voor XLABS maakte ik een klikbare proefversie van hun portaal, zodat ze konden testen of je dat ook zonder technische kennis kunt ontdekken.</p>
+          <NextLink href="/werk">Bekijk het ontwerp voor XLABS</NextLink>
+        </section>
+      )}
 
       <Block
         id="martijn"
@@ -135,9 +153,9 @@ export function Home() {
         markerRef={stop(STOP.martijn)}
       >
         <p>
-          Ik ben Martijn. Al ruim vijftien jaar werk ik aan digitale dienstverlening bij grote bedrijven, als adviseur en productmanager. Ik kijk eerst hoe mensen werken en maak dan een proefversie die je zelf kunt proberen.
+          Ik ben Martijn. Een collega van me zat elke week dezelfde rapportages te maken. Ik liet de computer dat werk doen. Dat scheelde hem een dag per week.
         </p>
-        <p>Je mail komt bij mij binnen. Ik lees hem zelf.</p>
+        <p>Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Ik ben nog steeds nieuwsgierig naar hoe mensen werken. Dus als je me mailt, wil ik vooral weten hoe het er bij jou aan toegaat.</p>
         <NextLink className="self-start" href="/over">Lees wie ik ben</NextLink>
       </Block>
 

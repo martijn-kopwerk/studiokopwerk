@@ -17,6 +17,10 @@ describe('prerendering', () => {
     const { html } = render('/');
     // The full stop is the amber dot, but a real one for screen readers and search
     expect(html).toMatch(/<h1[^>]*>Zien wat wérkt<span[^>]*><span class="sr-only">.<\/span>/);
+    expect(html).toContain('Proefversie met verzonnen gegevens');
+    expect(html).toContain('Hoe gaat het met je team?');
+    expect(html).toContain('aria-label="Kies een voorbeeld"');
+    expect(html.indexOf('id="proberen"')).toBeLessThan(html.indexOf('id="knelt"'));
     const ids = ['knelt', 'martijn', 'werkwijze'];
     const positions = ids.map((id) => html.indexOf(`aria-labelledby="${id}"`));
     expect(positions.every((position) => position >= 0)).toBe(true);
