@@ -1,8 +1,8 @@
 ---
-titel: "Een nieuw ontwerp voor het EMC, eerst als klikbare proefversie"
+titel: "Een EMC dat een leidinggevende in één oogopslag begrijpt"
 klant: "XLABS"
 sector: "Digitale werkplek"
-datum: 2026-11-12
+datum: 2026-12-15
 
 beeld: ./overzicht.webp
 alt: "Het overzicht van het EMC in de proefversie, met voorbeeldcijfers: de digitale werkplek scoort 69 van de 100, met de vijf laagste scores ernaast."
@@ -28,6 +28,25 @@ film:
     vanaf: 36.5
     alt: "Het rapport voor leiding op een groot scherm en het overzicht in donker op een telefoon."
     tekst: "Getest op groot en klein scherm, licht en donker."
+
+# Hoe het ging, in drie stappen. Bron: de EMC-projectpagina in Notion (kick-off oktober, proefversie 3 november, opgeleverd en geaccepteerd 15 december 2026).
+verloop:
+  - wanneer: "Oktober"
+    wat: "De vraag van XLABS"
+  - wanneer: "November"
+    wat: "Een klikbare proefversie"
+  - wanneer: "December"
+    wat: "Het nieuwe EMC opgeleverd"
+
+# Letterlijk uit Marks mails van 6 en 15 december 2026 (Notion: "Websitequotes XLABS over het EMC").
+# Niet mergen voordat Mark de tekst, zijn naam en zijn rol heeft goedgekeurd.
+citaten:
+  - citaat: "Qua layout, duidelijkheid, snel de juiste en relevante info kunnen zien en gewoon meer verse, professionele look and feel is dit echt een stap voorwaarts."
+    naam: "Mark"
+    rol: "Experience Consultant bij XLABS"
+  - citaat: "Buiten het geleverde product was het ook qua samenwerken soepel, duidelijk en gewoon fijn."
+    naam: "Mark"
+    rol: "Experience Consultant bij XLABS"
 ---
 
-XLABS levert het EMC aan zijn klanten: een applicatie die laat zien hoe medewerkers hun werk en hun digitale werkplek ervaren. Dat meet het EMC met XLA's, afspraken over die ervaring. De scores moesten ook in één oogopslag te begrijpen zijn voor een leidinggevende zonder technische kennis. Ik maakte een nieuw ontwerp en een klikbare proefversie, zodat XLABS het kon laten zien en testen voordat er gebouwd werd.
+Een leidinggevende wil in één oogopslag zien hoe het team het werk en de digitale werkplek ervaart, zonder eerst een tabel met scores te ontcijferen. XLABS meet dat voor zijn klanten met het EMC. Ik maakte eerst een klikbare proefversie met verzonnen gegevens, zodat XLABS het nieuwe ontwerp kon laten zien en testen. Daarna bouwde ik het nieuwe EMC zelf en in december leverde ik het op.

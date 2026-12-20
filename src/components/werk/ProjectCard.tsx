@@ -238,8 +238,60 @@ export function ProjectBody({ project }: { project: Project }) {
     <div className="flex flex-col gap-6">
       <ProjectShow project={project} />
       <ProjectText project={project} />
+      <ProjectSteps project={project} />
+      <ProjectQuotes project={project} />
       <ProjectStat project={project} className="mt-4" />
       <ProjectRekenhulp project={project} />
+    </div>
+  );
+}
+
+/** How the opdracht went, in up to three steps; the last one, where it ended, gets the amber line. */
+export function ProjectSteps({ project }: { project: Project }) {
+  const steps = project.steps;
+  if (!steps) return null;
+  return (
+    <ol aria-label="Zo ging het" className="grid grid-cols-3 gap-4 max-w-xl">
+      {steps.map((step, index) => (
+        <li
+          key={step.when}
+          className={cn(
+            'flex flex-col gap-1 pt-3 border-t-2',
+            index === steps.length - 1 ? 'border-amber-500' : 'border-slate-200 dark:border-slate-800'
+          )}
+        >
+          <span className={meta}>{step.when}</span>
+          <span className="text-sm leading-snug text-slate-900 dark:text-white text-pretty">{step.what}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** What the client said: the first quote large, a second one smaller below it. */
+export function ProjectQuotes({ project }: { project: Project }) {
+  const quotes = project.quotes;
+  if (!quotes) return null;
+  return (
+    <div className="flex flex-col gap-6 max-w-xl pt-6 border-t border-slate-200 dark:border-slate-800">
+      {quotes.map((item, index) => (
+        <figure key={item.quote} className="flex flex-col gap-3">
+          <blockquote
+            className={cn(
+              'font-normal text-pretty',
+              index === 0
+                ? 'text-xl sm:text-2xl leading-snug text-slate-900 dark:text-white'
+                : 'text-base leading-relaxed text-slate-700 dark:text-slate-300'
+            )}
+          >
+            “{item.quote}”
+          </blockquote>
+          <figcaption className={meta}>
+            {item.name}
+            {item.role && ` • ${item.role}`}
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
