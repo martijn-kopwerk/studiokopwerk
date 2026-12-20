@@ -24,7 +24,7 @@ film:
   - beeld: ./film-3-ontwerp.webp
     vanaf: 28.5
     alt: "De bouwstenen van het ontwerp: vier kleuren, een letter, knoppen en labels. Ernaast een licht en een donker thema."
-    tekst: "Bouwstenen in de huisstijl van XLABS, om op verder te bouwen."
+    tekst: "Kleuren, letters en onderdelen in de huisstijl van XLABS."
   - beeld: ./film-4-getest.webp
     vanaf: 36.5
     alt: "Het rapport voor leiding op een groot scherm en het overzicht in donker op een telefoon."
@@ -50,4 +50,4 @@ citaten:
     rol: "Experience Consultant bij XLABS"
 ---
 
-Een leidinggevende wil in één oogopslag zien hoe het team het werk en de digitale werkplek ervaart, zonder eerst een tabel met scores te ontcijferen. XLABS meet dat voor zijn klanten met het EMC. Ik ontwierp en bouwde de nieuwe versie, in de huisstijl van XLABS. In december leverde ik het nieuwe EMC op.
+Een leidinggevende wil weten hoe het team het werk en de digitale werkplek ervaart, zonder eerst een tabel met scores te ontcijferen. XLABS meet dat voor zijn klanten met het EMC. Ik ontwierp en bouwde de nieuwe versie, in de huisstijl van XLABS. In december leverde ik het op.
