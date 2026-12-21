@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 
 /**
  * A screen being sketched on the drafting table: one pen line draws a page (frame, bar, heading, text, button, picture),
- * the amber dot is the pen tip, and a check mark closes it. Then it rests, fades and starts over.
+ * the amber dot is the pen tip, and a check mark closes it. By default the finished sketch stays still.
  * Prerendered and under reduced motion: the finished sketch, still, with the dot resting on the check mark.
  * Plays only while in view. One path per stroke: a dash pattern starts over at every subpath.
  */
@@ -18,11 +18,17 @@ const SKETCH = [
   'M200 128 L208 136 L226 116',
 ];
 
-const DRAW = 7000;
 const REST = 2200;
 const FADE = 600;
 
-export function Tekentafel({ className }: { className?: string }) {
+export function Tekentafel({ className, strokes = SKETCH, loop = false, duration = 7000, eindpunt = [226, 116] }: {
+  className?: string;
+  strokes?: readonly string[];
+  loop?: boolean;
+  duration?: number;
+  eindpunt?: readonly [number, number];
+}) {
+  const rasterId = useId();
   const svg = useRef<SVGSVGElement>(null);
   const lines = useRef<(SVGPathElement | null)[]>([]);
   const pen = useRef<SVGGElement>(null);
@@ -31,18 +37,20 @@ export function Tekentafel({ className }: { className?: string }) {
     const el = svg.current;
     const paths = lines.current.filter((path): path is SVGPathElement => path !== null);
     const tip = pen.current;
-    if (!el || !tip || paths.length !== SKETCH.length) return;
+    if (!el || !tip || paths.length !== strokes.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const lengths = paths.map((path) => path.getTotalLength());
     const total = lengths.reduce((sum, length) => sum + length, 0);
     let frame = 0;
-    let start = 0;
+    let start: number | null = null;
     let offset = 0;
 
     const paint = (now: number) => {
-      const t = (now - start) % (DRAW + REST + FADE);
-      const drawn = Math.min(t / DRAW, 1);
+      if (start === null) return;
+      const elapsed = now - start;
+      const t = loop ? elapsed % (duration + REST + FADE) : Math.min(elapsed, duration);
+      const drawn = Math.min(t / duration, 1);
       const eased = drawn < 1 ? drawn - Math.sin(drawn * Math.PI * 2 * 9) / (Math.PI * 2 * 9 * 1.6) : 1;
       let left = eased * total;
       paths.forEach((path, i) => {
@@ -56,8 +64,8 @@ export function Tekentafel({ className }: { className?: string }) {
         }
         left -= length;
       });
-      el.style.opacity = t > DRAW + REST ? `${1 - (t - DRAW - REST) / FADE}` : '1';
-      frame = requestAnimationFrame(paint);
+      el.style.opacity = t > duration + REST ? `${1 - (t - duration - REST) / FADE}` : '1';
+      if (loop || elapsed < duration) frame = requestAnimationFrame(paint);
     };
 
     const watch = new IntersectionObserver(([entry]) => {
@@ -65,8 +73,9 @@ export function Tekentafel({ className }: { className?: string }) {
       if (entry.isIntersecting) {
         start = performance.now() - offset;
         frame = requestAnimationFrame(paint);
-      } else {
-        offset = (performance.now() - start) % (DRAW + REST + FADE);
+      } else if (start !== null) {
+        offset = loop ? (performance.now() - start) % (duration + REST + FADE) : Math.min(performance.now() - start, duration);
+        start = null;
       }
     });
     watch.observe(el);
@@ -74,18 +83,18 @@ export function Tekentafel({ className }: { className?: string }) {
       watch.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [strokes, loop, duration]);
 
   return (
     <svg ref={svg} viewBox="0 0 280 180" aria-hidden="true" className={className}>
       <defs>
-        <pattern id="tekentafel-raster" width="14" height="14" patternUnits="userSpaceOnUse">
+        <pattern id={rasterId} width="14" height="14" patternUnits="userSpaceOnUse">
           <circle cx="1" cy="1" r="0.8" className="fill-slate-300 dark:fill-slate-700" />
         </pattern>
       </defs>
-      <rect x="1" y="1" width="278" height="178" rx="14" fill="url(#tekentafel-raster)" />
+      <rect x="1" y="1" width="278" height="178" rx="14" fill={`url(#${rasterId})`} />
       <g fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="stroke-slate-500 dark:stroke-slate-400">
-        {SKETCH.map((d, i) => (
+        {strokes.map((d, i) => (
           <path
             key={d}
             ref={(path) => {
@@ -95,7 +104,7 @@ export function Tekentafel({ className }: { className?: string }) {
           />
         ))}
       </g>
-      <g ref={pen} transform="translate(226 116)">
+      <g ref={pen} transform={`translate(${eindpunt[0]} ${eindpunt[1]})`}>
         <circle r="9" className="fill-amber-500/25" />
         <circle r="4" className="fill-amber-500" />
       </g>

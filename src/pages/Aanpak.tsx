@@ -11,50 +11,56 @@ import { hairline, raster } from '../lib/raster';
 import { cn } from '../lib/utils';
 
 // The stops the amber dot travels past while you read, in document order.
-const STOP = { verloop: 0, vragen: 1, werkwijze: 2, waarom: 3 } as const;
+const STOP = { verloop: 0, training: 1, vragen: 2, werkwijze: 3 } as const;
 
 // How an opdracht goes, in the order it happens.
 const stappen: [string, ReactNode][] = [
-  ['Een gesprek zoals het jou uitkomt', 'Vrijblijvend, online of bij jou op de zaak, waar je ook onderneemt in Nederland. We praten over je werk.'],
+  ['Laat eens zien hoe je het nu doet', 'Het eerste gesprek is vrijblijvend. Online of bij jou op de zaak. Laat me bijvoorbeeld zien hoe je van een mail een offerte maakt. Laat de gegevens van je klant daarbij weg.'],
   [
-    'Samen kiezen waar het knelt',
-    'We kiezen één ding dat je nu tijd of ergernis kost. Ik maak een proefversie van de oplossing, zodat je ziet of het werkt. Je krijgt vooraf een voorstel met een vaste prijs, vanaf €\u00a0500 exclusief btw.',
+    'We spreken af wat ik oplever',
+    'Wil je straks vanuit je mailbox een offerte kunnen maken? Of wil je eerst alleen het idee testen? We spreken vooraf af wat ik maak en wat het kost. In mijn offerte staan ook de planning en wat je bij de overdracht krijgt.',
   ],
   [
-    'Binnen twee weken een proefversie',
-    'Binnen twee weken na akkoord maak ik de proefversie, met verzonnen gegevens. We kijken er samen naar, jij zegt wat beter kan en ik pas het aan.',
+    'Zelf proberen en samen bijstellen',
+    'Na je akkoord maak ik een proefversie met verzonnen gegevens. Probeer bijvoorbeeld eens wat er gebeurt als je bij een lunchbestelling van 18 naar 21 personen gaat. Rekent de offerte dan ook de extra bezorgkosten mee?',
   ],
   [
-    'Werkt het? Dan maken we het af',
-    'De proefversie is van jou, met alles waarmee hij gemaakt is. Voor dagelijks gebruik spreken we samen af wat nodig is en wat het kost.',
+    'Ik bouw het af en lever het op',
+    'Bij een volledige opdracht verwerk ik je opmerkingen, bouw ik de afgesproken functies en testen we samen of alles werkt. Bij de oplevering laat ik zien hoe je ermee aan de slag gaat.',
   ],
 ];
 
 // What a reader still wants to know before mailing, answered in a sentence or two each.
 const vragen: [string, ReactNode][] = [
   [
-    'Wat heb ik na twee weken in handen?',
-    'Een werkende proefversie van de oplossing, bijvoorbeeld de weg van een aanvraag naar een offerte of een paar schermen van je nieuwe portaal. Je klikt erdoorheen, probeert het met je eigen werk in gedachten en laat het aan je team zien. Er staan nog verzonnen gegevens in. Zo weet je wat werkt, voordat je meer laat maken.',
+    'Waarom eerst een proefversie?',
+    'Je merkt pas of iets logisch is als je het gebruikt. Laat bijvoorbeeld een klant een factuur opzoeken in een proefversie van je portaal. Als die op een andere plek zoekt dan we dachten, kunnen we het ontwerp nog makkelijk aanpassen.',
   ],
   [
     'Moet ik verstand hebben van AI?',
-    'Nee. We praten over jouw werk. Ik maak de proefversie en jij probeert of je werk er duidelijker of gemakkelijker van wordt.',
+    'Nee. Vertel me wat je wilt verbeteren of laat zien hoe je nu werkt. Dan kijken we samen wat je verder helpt en of AI daar iets aan toevoegt.',
   ],
   [
     'Wat gebeurt er met mijn gegevens?',
     <>
-      Een proefversie maken we met verzonnen gegevens. Met echte gegevens werken we pas als jij dat wilt. De AI die we
-      gebruiken, traint er niet mee. Meer daarover lees je bij{' '}
+      Voor de proefversie gebruik ik verzonnen gegevens. Wil je later met echte klantgegevens werken? Dan bespreken we eerst wat daarvoor nodig is. De AI die ik gebruik, traint er niet mee. Hoe ik met je mail en met AI omga, lees je bij{' '}
       <Link href="/privacy" className="underline underline-offset-4">
         privacy
       </Link>
       .
     </>,
   ],
-  ['Van wie is het?', 'Van jou. Je krijgt ook de bestanden waarmee de proefversie is gemaakt. Een ander kan er later dus op verder bouwen.'],
   [
-    'En als ik het echt wil gebruiken?',
-    'Dan maken we het af voor elke dag: met je eigen gegevens, bereikbaar voor je klanten of medewerkers en met iemand die het bijhoudt. Wat dat vraagt en wat het kost, spreken we apart af. Werk je al met een ontwikkelaar? Dan bouwt die verder op de proefversie en ik help bij de overdracht. Zo niet, dan kijken we samen wat er nodig is.',
+    'Wanneer kan ik ermee werken?',
+    'In de offerte staat de planning. Daarin lees je wanneer je de proefversie kunt proberen en wanneer ik het afgesproken werk oplever.',
+  ],
+  [
+    'Wat krijg ik bij de overdracht?',
+    'Dat spreken we vooraf af en zetten we in de offerte. Daarin staat welke bestanden je krijgt, of de code erbij hoort en waarmee je daarna verder kunt.',
+  ],
+  [
+    'Kan ik ook alleen een proefversie laten maken?',
+    'Ja. Spreken we alleen een proefversie af, dan stopt de opdracht daar. Jij kiest of je verder wilt. Wil je dat ik het afbouw? Dan spreken we eerst af wat er nog nodig is en wat dat kost. Je kunt ook je eigen ontwikkelaar inschakelen.',
   ],
 ];
 
@@ -67,8 +73,8 @@ const prose = 'text-base leading-relaxed tracking-wide-sm text-slate-700 dark:te
 const marker = 'absolute -left-8 sm:-left-10 top-[calc(0.5lh-0.4375rem)] size-3.5';
 
 /**
- * Hoe Studio Kopwerk werkt, as a short walk in the reader's order: how an opdracht goes, from the talk to what you use
- * every day; how we work (the werkwijze); why (the visie); and the questions left before you mail. Where it pinches
+ * Hoe Studio Kopwerk werkt, as a short walk in the reader's order: how an opdracht goes, the questions left before
+ * you mail and how we work (the werkwijze). Where it pinches
  * is on Begin, so it isn't repeated here. Each chapter is a row on the site's grid
  * (src/lib/raster.ts) with a hairline above, and every list uses the same row style. The amber dot keeps pace with the reader down the margin, from chapter to chapter,
  * ending beside the call to action. It never leaves that reading line here, and the page reads the same without it.
@@ -111,18 +117,21 @@ export function Aanpak() {
           Zo werken we samen
         </h1>
         <Typography variant="lead" className="max-w-xl text-xl sm:text-2xl md:text-2xl lg:text-2xl text-pretty">
-          Eerst proberen, dan beslissen. Je test zelf een werkende proefversie en ziet wat die je oplevert.
+          Wil je iets laten bouwen of wil je met je team beter leren werken met AI? We beginnen met wat je nu veel tijd kost.
         </Typography>
       </div>
 
       {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
       <div data-tekentafel-vertex aria-hidden="true" className="h-12 sm:h-12 shrink-0" />
 
+      <div className="sm:ml-14 mb-8 text-slate-800 dark:text-slate-200">
+        <a href="#ai-training" className="underline underline-offset-4">Direct naar AI-hulp en training ↓</a>
+      </div>
       <Chapter
         id="verloop"
         number="01"
         label="Zo verloopt het"
-        title="Van eerste gesprek tot dagelijks gebruik"
+        title="Van je vraag tot de oplevering"
         zoneRef={zone(STOP.verloop)}
         markerRef={stop(STOP.verloop)}
       >
@@ -143,8 +152,22 @@ export function Aanpak() {
       </Chapter>
 
       <Chapter
-        id="vragen"
+        id="ai-training"
         number="02"
+        label="AI-hulp en training"
+        title="Wat wil je morgen anders doen?"
+        zoneRef={zone(STOP.training)}
+        markerRef={stop(STOP.training)}
+      >
+        <p>Misschien gebruik je ChatGPT of Gemini al, maar kost het verbeteren van een antwoord je net zoveel tijd als zelf schrijven. Ik kijk met je mee. Samen maken we een instructie die past bij jouw werk en testen we die op een tweede voorbeeld.</p>
+        <p>Wil je met je team oefenen? In een training pakken we bijvoorbeeld een verzonnen overlegverslag. In tweetallen haal je de afspraken eruit. Daarna laat je AI hetzelfde doen. Wie heeft welke taak op zich genomen? En stond die deadline er eigenlijk wel?</p>
+        <p>We bespreken welke gegevens je weglaat en wat je zelf controleert. Aan het eind heb je een werkwijze die je bij het volgende overleg kunt gebruiken. Een training kun je ook los boeken.</p>
+        <a href="mailto:hallo@studiokopwerk.nl?subject=AI-hulp%20of%20training" className="self-start underline underline-offset-4">Mail me over AI-hulp of een training</a>
+      </Chapter>
+
+      <Chapter
+        id="vragen"
+        number="03"
         label="Vragen"
         title="Wat je wilt weten voor je mailt"
         zoneRef={zone(STOP.vragen)}
@@ -162,40 +185,30 @@ export function Aanpak() {
 
       <Chapter
         id="werkwijze"
-        number="03"
+        number="04"
         label="Hoe we werken"
-        title="AI maakt, jij beslist"
+        title="Hoe gebruik ik AI bij het bouwen?"
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
+        <p>
+          Ik gebruik AI om verschillende ontwerpen uit te proberen en om code te schrijven. Ik bepaal hoe de onderdelen samenwerken en controleer of ze doen wat we hebben afgesproken.
+        </p>
         {/* The werkwijze as the design system's Loop: three steps that go round, amber where you decide */}
         <Rondgang className="my-4" />
         {/* The proof that it works, linked once /werk exists (see routes.tsx) */}
         <p>
           {projects.length > 0 ? (
             <>
-              Zo gaat elke opdracht. Ook deze site is zo gemaakt, net als{' '}
+              Benieuwd hoe dat uitpakt? Bekijk{' '}
               <Link href="/werk" className="underline underline-offset-4">
-                het programma waarmee Studio Kopwerk zelf draait
+                wat ik heb gemaakt
               </Link>
               .
             </>
           ) : (
             'Zo gaat elke opdracht. Ook deze site is zo gemaakt.'
           )}
-        </p>
-      </Chapter>
-
-      <Chapter
-        id="waarom"
-        number="04"
-        label="Waarom zo"
-        title="Meer techniek is niet vanzelf beter"
-        zoneRef={zone(STOP.waarom)}
-        markerRef={stop(STOP.waarom)}
-      >
-        <p>
-          Een nieuw scherm of meer AI maakt je werk niet vanzelf beter. Daarom beginnen we met één vraag en een proefversie die je zelf kunt proberen. Zo zie je wat helpt en wat je kunt weglaten.
         </p>
       </Chapter>
 
@@ -234,7 +247,7 @@ function Chapter({
           <span className="font-display font-semibold text-sm text-slate-900 dark:text-white">{number}</span>
           {label}
         </p>
-        <Typography variant="h2" id={id} className="text-balance">
+        <Typography variant="h2" id={id} className="text-balance scroll-mt-24">
           {title}
         </Typography>
       </div>

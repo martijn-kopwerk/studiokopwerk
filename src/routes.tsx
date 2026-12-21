@@ -24,7 +24,7 @@ export interface PageRoute {
 }
 
 const siteDescription =
-  'Een duidelijkere website of minder werk met de hand. Martijn maakt met AI een proefversie van de oplossing, vanaf € 500 exclusief btw. Je hoeft zelf niets van techniek te weten.';
+  'Martijn bouwt websites en klantportalen, automatiseert terugkerend werk en geeft praktische AI-trainingen aan teams.';
 
 /**
  * Every page is a concrete path, so the build can prerender each one to its own HTML file.
@@ -36,17 +36,18 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
   const home: PageRoute = {
     meta: { path: '/', title: 'Studio Kopwerk · Zien wat wérkt · AI voor ondernemers in Nederland', description: siteDescription },
     Page: Home,
+    slot: shown.length > 0 ? { next: { href: '/werk', label: 'Bekijk wat ik maakte' } } : undefined,
   };
   const aanpak: PageRoute = {
     meta: {
       path: '/aanpak',
       title: 'Aanpak · Studio Kopwerk',
       description:
-        'Eerst proberen, dan beslissen. Binnen twee weken een proefversie van de oplossing, vanaf € 500 exclusief btw. Werkt het? Dan maken we het af.',
+        'Van een eerste proefversie tot de oplevering. Ook voor persoonlijke AI-hulp en praktische trainingen voor je team.',
     },
     Page: Aanpak,
     // The proof that it works, once /werk exists
-    slot: shown.length > 0 ? { next: { href: '/werk', label: 'Bekijk het werk' } } : undefined,
+    slot: shown.length > 0 ? { next: { href: '/werk', label: 'Bekijk wat ik maakte' } } : undefined,
   };
   const over: PageRoute = {
     meta: {
@@ -62,7 +63,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
     meta: {
       path: '/privacy',
       title: 'Privacy · Studio Kopwerk',
-      description: 'Wat Studio Kopwerk van je bewaart: zo weinig mogelijk. Geen cookies, geen tracking.',
+      description: 'Lees wat ik bewaar als je mij mailt, welke AI-diensten ik gebruik en hoe je je gegevens kunt laten aanpassen.',
     },
     Page: Privacy,
   };
@@ -77,14 +78,14 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       meta: {
         path: '/werk',
         title: 'Wat ik maakte · Studio Kopwerk',
-        description: 'Wat ik maakte en wat het opleverde, met een stil filmpje van Operatie Kopwerk.',
+        description: 'Bekijk het EMC voor XLABS, de opstelling van mijn voetbalteam en hoe ik mail en offertes bij elkaar houd.',
         noindex: shown.every((project) => project.draft),
       },
       Page: Werk,
       slot: {
         line: (
           <>
-            Hier is nog plek voor jouw opdracht.
+            Wat zou jouw werk eenvoudiger maken?
           </>
         ),
       },

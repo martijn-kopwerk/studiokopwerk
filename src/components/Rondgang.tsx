@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '../lib/utils';
 
-// "AI maakt, jij beslist" in three steps, word for word from the positionering. They go round, not in order.
-export const stappen = ['AI doet het maakwerk', 'Samen kijken we wat werkt', 'Jij beslist wat blijft'];
-const opnieuw = 'En dan weer opnieuw, tot het werkt';
+// Try, refine and deliver. They go round, not in order.
+export const stappen = ['Ik maak een proefversie', 'Samen kijken we wat werkt', 'Jij beslist wat blijft'];
+const opnieuw = 'Ik bouw en lever op wat we afspreken';
 
 // The loop in a 400×400 box: the circle, and each step's node on it (top, lower right, lower left).
 const C = { x: 200, y: 200, r: 130 };
@@ -36,8 +36,7 @@ const labels = [
 
 /**
  * The werkwijze as a loop (design system: `Loop`): three hollow nodes on a circle, amber where a person decides.
- * The amber dot walks the loop and waits at "Jij beslist wat blijft"; in the middle "En dan weer opnieuw, tot het
- * werkt." The words are a real list, the drawing is decoration. With reduced motion, before the script runs and
+ * The amber dot walks the loop and waits at "Jij beslist wat blijft"; in the middle "Ik bouw en lever op wat we afspreken." The words are a real list, the drawing is decoration. With reduced motion, before the script runs and
  * while the loop is out of view, the dot rests where you decide.
  */
 export function Rondgang({ className }: { className?: string }) {
@@ -54,6 +53,7 @@ export function Rondgang({ className }: { className?: string }) {
     let frame = 0;
     let start = 0;
     let waiting = true;
+    let klaar = false;
     const zet = (hoek: number) => {
       const { x, y } = punt(hoek);
       dot.setAttribute('cx', x.toFixed(1));
@@ -61,7 +61,13 @@ export function Rondgang({ className }: { className?: string }) {
     };
     const tick = (now: number) => {
       if (!start) start = now;
-      let t = (now - start) % DUUR;
+      if (now - start >= DUUR) {
+        zet(HOEKEN[BESLIST]!);
+        setWacht(true);
+        klaar = true;
+        return;
+      }
+      let t = now - start;
       let hoek = HOEKEN[BESLIST]!;
       let nu = false;
       for (const [van, naar, ms] of RONDE) {
@@ -82,7 +88,7 @@ export function Rondgang({ className }: { className?: string }) {
     // Only while the loop is on screen; it starts its round from the top each time it comes into view.
     const observer = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
-      if (entry?.isIntersecting) {
+      if (entry?.isIntersecting && !klaar) {
         start = 0;
         frame = requestAnimationFrame(tick);
       } else {

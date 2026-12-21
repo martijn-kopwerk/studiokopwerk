@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { projects } from '../lib/projects';
 import { Typography } from '../components/ui/Typography';
-import { ProjectBody, ProjectMeta, ProjectShow, ProjectStat, ProjectText } from '../components/werk/ProjectCard';
+import { ProjectBody, ProjectMeta, ProjectQuotes, ProjectRekenhulp, ProjectShow, ProjectStat, ProjectSteps, ProjectText } from '../components/werk/ProjectCard';
 import { Tekentafel } from '../components/werk/Tekentafel';
 import { useAmberDot } from '../hooks/useAmberDot';
 import { cn } from '../lib/utils';
@@ -36,6 +36,24 @@ export function Werk() {
     update();
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
+  }, []);
+
+  // A project link should keep working if newer projects move it down the list.
+  useEffect(() => {
+    const index = projects.findIndex(project => project.slug === window.location.hash.slice(1));
+    if (index < 0) return;
+    setActive(index);
+    const frame = requestAnimationFrame(() => {
+      const desktop = window.matchMedia(WIDE).matches;
+      const target = desktop
+        ? (tabs.current[index] ?? singleMarker.current?.closest('article'))
+        : cards.current[index];
+      if (!target) return;
+      target.scrollIntoView({ block: 'start' });
+      const focus = target instanceof HTMLButtonElement ? target : target.querySelector('h2');
+      focus?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   // Phones have no hover: the card passing through the middle of the screen is the active one.
@@ -77,7 +95,7 @@ export function Werk() {
           </h1>
         </div>
         <Typography variant="body" className="max-w-md tracking-wide-sm text-pretty">
-          Bij elke opdracht staat wat het scheelt.
+          Voor XLABS leverde ik een nieuw portaal op. Voor mijn voetbalclub test ik een manier om de opstelling te maken. En voor mijn eigen bedrijf bracht ik mail, klanten en offertes bij elkaar.
         </Typography>
       </div>
 
@@ -101,7 +119,10 @@ export function Werk() {
               <ProjectMeta project={single} />
             </div>
             <ProjectText project={single} />
+            <ProjectSteps project={single} />
+            <ProjectQuotes project={single} />
             <ProjectStat project={single} className="mt-4" />
+            <ProjectRekenhulp project={single} />
           </div>
         </article>
       )}
@@ -211,7 +232,7 @@ export function Werk() {
                 </span>
               )}
               <div className="flex flex-col gap-2 min-w-0">
-                <h2 className="font-display font-medium text-xl sm:text-2xl leading-snug text-balance text-slate-900 dark:text-white">
+                <h2 tabIndex={-1} className="font-display font-medium text-xl sm:text-2xl leading-snug text-balance text-slate-900 dark:text-white">
                   {project.title}
                 </h2>
                 <ProjectMeta project={project} />
@@ -224,8 +245,7 @@ export function Werk() {
         ))}
       </ol>
 
-      {/* Work in progress, drawn as a sketch on the drafting table: honest that client work is coming, without
-          inventing any of it. Rendered once for every screen size. */}
+      {/* Current work and an invitation for new assignments, as confirmed by Martijn. */}
       <section
         aria-labelledby="op-de-tekentafel"
         className="mt-4 lg:mt-16 sm:ml-14 max-w-3xl flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 p-6 sm:p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700"
@@ -239,7 +259,7 @@ export function Werk() {
             Op de tekentafel
           </h2>
           <p className="text-base leading-relaxed tracking-wide-sm text-slate-700 dark:text-slate-300 text-pretty">
-            Ik werk nu aan opdrachten voor andere ondernemers. Zodra ze af zijn en de klant het goed vindt, staan ze hier.
+            Ik heb ruimte voor een nieuwe opdracht. Wat zou jij graag laten maken?
           </p>
         </div>
       </section>

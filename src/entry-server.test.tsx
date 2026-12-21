@@ -13,22 +13,46 @@ describe('prerendering', () => {
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/" />');
   });
 
-  it('shows work before recognition, the maker and how to begin, with a way on from each', () => {
+  it('starts with the visitor’s work, then the maker and method, with a customer example', () => {
     const { html } = render('/');
     // The full stop is the amber dot, but a real one for screen readers and search
     expect(html).toMatch(/<h1[^>]*>Zien wat wérkt<span[^>]*><span class="sr-only">.<\/span>/);
-    const ids = [...(projects.length > 0 ? ['werk'] : []), 'knelt', 'martijn', 'werkwijze'];
+    expect(html).toContain('Probeer het zelf · Alle gegevens zijn verzonnen');
+    expect(html).toContain('Van mail naar offerte');
+    expect(html).toContain('Ik ontwerp en bouw websites');
+    expect(html.indexOf('Je klant heeft alles al gemaild')).toBeGreaterThan(0);
+    expect(html.indexOf('Je klant heeft alles al gemaild')).toBeLessThan(html.indexOf('Ik ontwerp en bouw websites'));
+    expect(html).toContain('href="/aanpak#ai-training"');
+    expect(render('/aanpak').html).toContain('id="ai-training"');
+    expect(html).toContain('Van idee tot oplevering.');
+    expect(html).toContain('aria-label="Kies een voorbeeld"');
+    expect(html.indexOf('id="proberen"')).toBeLessThan(html.indexOf('id="knelt"'));
+    const ids = ['knelt', 'martijn', 'werkwijze'];
     const positions = ids.map((id) => html.indexOf(`aria-labelledby="${id}"`));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(html).toContain('href="/over"');
     expect(html).toContain('href="/aanpak"');
-    if (projects.length > 0) expect(html).toContain('Bekijk hoe het werkt');
+    if (projects.length > 0) expect(html).toContain('Bekijk wat ik maakte');
+    expect(html).not.toContain('<video');
+    expect(html).not.toContain('Operatie Kopwerk');
+    expect(html).not.toContain('Reken met mijn voorbeeld');
+    if (projects.some((project) => project.slug === 'operatie-kopwerk')) {
+      expect(render('/werk').html).toContain('Reken met mijn voorbeeld');
+    }
     expect(html.split('Vertel waar het knelt').length - 1).toBeGreaterThanOrEqual(2);
     // The loop is a real list of the three steps; the frictions and their answers read without the script
     expect(html).toContain('aria-label="Hoe we werken"');
     expect(html).toContain('Jij beslist wat blijft');
-    expect(html).toContain('Een proefversie van schermen die zonder uitleg werken');
+    expect(html).toContain('Klanten bellen me voor een kopie van een factuur.');
+    expect(html).toContain('Komt die bank nou de vijfde of de twaalfde?');
+  });
+
+  it('links to the XLABS film on Werk without embedding another player', () => {
+    const { html } = render('/');
+    const hasEmc = projects.some(project => project.slug === 'emc');
+    expect(html.includes('href="/werk#emc"')).toBe(hasEmc);
+    expect(html).not.toContain('<video');
   });
 
   it('renders the 404 page for unknown paths and keeps it out of search results', () => {
@@ -46,21 +70,24 @@ describe('prerendering', () => {
 });
 
 describe('aanpak', () => {
-  it('answers practical questions before the method and philosophy, ending in one call to action', () => {
+  it('answers practical questions before the method, ending in one call to action', () => {
     const { html, head } = render('/aanpak');
     expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Zo werken we samen<\/h1>/i);
-    const ids = ['verloop', 'vragen', 'werkwijze', 'waarom'];
+    const ids = ['verloop', 'vragen', 'werkwijze'];
     // Where it pinches is on Begin; Aanpak doesn't repeat it
     expect(html).not.toContain('aria-labelledby="knelt"');
-    expect(html).toContain('vanaf €\u00a0500');
+    expect(html).toContain('We spreken vooraf af wat ik maak en wat het kost.');
+    expect(html).not.toContain('500 exclusief btw');
     const positions = ids.map((id) => html.indexOf(`aria-labelledby="${id}"`));
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(html).not.toContain('aria-labelledby="principes"');
-    expect(html).toContain('Werkt het? Dan maken we het af');
+    expect(html).toContain('Ik bouw het af en lever het op');
+    expect(html).toContain('Spreken we alleen een proefversie af, dan stopt de opdracht daar.');
+    expect(html).toContain('Jij kiest of je verder wilt');
     expect(html).not.toContain('online zetten');
     expect(html).not.toContain('prototype');
-    expect(html).toContain('Binnen twee weken na akkoord maak ik de proefversie');
+    expect(html).toContain('In de offerte staat de planning');
     expect(html).toContain('Vertel waar het knelt');
     expect(head).toContain('<title>Aanpak · Studio Kopwerk</title>');
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/aanpak" />');
@@ -88,9 +115,10 @@ describe('header and footer', () => {
     expect(html).toContain('Of mail zelf');
     expect(html).toContain('href="mailto:hallo@studiokopwerk.nl?subject=Waar%20het%20knelt"');
     expect(html).toContain('KvK 42154955');
-    // The hero, the slot and the compact bar (hidden until you scroll back up): nothing in between
-    expect(html.split('aria-haspopup="dialog"').length - 1).toBe(3);
-    if (projects.length > 0) expect(render('/werk').html).toContain('Hier is nog plek voor');
+    // The hero, open invitation, slot and compact bar
+    expect(html.split('aria-haspopup="dialog"').length - 1).toBe(4);
+    expect(html).toContain('Waar was jij gisteren langer mee bezig dan je lief was?');
+    if (projects.length > 0) expect(render('/werk').html).toContain('Wat zou jouw werk eenvoudiger maken?');
     expect(render('/over').html).toContain('Je mail komt bij mij binnen en ik lees hem zelf.');
     if (projects.length > 0) expect(render('/werk').html).toContain('Op de tekentafel');
   });
@@ -100,6 +128,12 @@ describe('privacy', () => {
   it('says what we keep, linked from the footer of every page', () => {
     const { html, head } = render('/privacy');
     expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Wat ik bewaar<\/h1>/i);
+    for (const service of ['ChatGPT van OpenAI', 'Gemini van Google', 'Claude van Anthropic', 'AI van Microsoft']) {
+      expect(html).toContain(service);
+    }
+    // Martijn, 21 Dec 2026: none of the AI services he uses trains on his data
+    expect(html).toContain('Geen van deze diensten traint zijn AI met je gegevens.');
+    expect(render('/aanpak').html).toContain('De AI die ik gebruik, traint er niet mee.');
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/privacy" />');
     expect(render('/').html).toMatch(/<a[^>]*href="\/privacy"/);
   });

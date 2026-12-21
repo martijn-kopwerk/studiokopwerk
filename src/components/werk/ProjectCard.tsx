@@ -6,6 +6,7 @@ import { ErrorBoundary } from '../ErrorBoundary';
 import { Icon } from '../ui/Icon';
 import { Button } from '../ui/button';
 import { Stat } from '../ui/Stat';
+import { Rekenhulp } from './Rekenhulp';
 
 // The film (and its dialog dependencies) is fetched on first intent, like the contact card: hover, focus or open.
 const loadFilm = () => import('./ProjectFilm');
@@ -92,9 +93,17 @@ export function ProjectVideo({ project }: { project: Project & { video: NonNulla
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(false);
   const [phone, setPhone] = useState(false);
+  const [sceneIndex, setSceneIndex] = useState(0);
   const { preload, show, dialog } = useFilmDialog(project);
   const shape = phone ? project.video.upright : project.video.wide;
   const alt = project.begin?.alt ?? (project.media?.kind === 'beeld' ? project.media.alt : project.title);
+  const scenes = project.film ?? [];
+  const scene = scenes[sceneIndex];
+  const followScene = (time: number) => {
+    let index = 0;
+    while (index + 1 < scenes.length && time >= (scenes[index + 1].from ?? 0)) index++;
+    setSceneIndex(index);
+  };
 
   useEffect(() => {
     const query = window.matchMedia(PHONE);
@@ -129,12 +138,14 @@ export function ProjectVideo({ project }: { project: Project & { video: NonNulla
           key={phone ? 'staand' : 'liggend'}
           ref={ref}
           poster={shape.poster}
-          aria-label={`${alt} Een stil filmpje met verzonnen gegevens.`}
+          aria-label={`${scene?.alt ?? alt} Een stil filmpje met verzonnen gegevens.`}
           muted
           loop
           playsInline
           disablePictureInPicture
           preload="none"
+          onTimeUpdate={(event) => followScene(event.currentTarget.currentTime)}
+          onLoadedMetadata={(event) => followScene(event.currentTarget.currentTime)}
           className="block size-full object-cover"
         >
           <source src={shape.webm} type="video/webm" />
@@ -147,6 +158,11 @@ export function ProjectVideo({ project }: { project: Project & { video: NonNulla
           </Button>
         </div>
       </div>
+      {scene && (
+        <p aria-live="off" className="sm:hidden min-h-[5.5rem] text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          {scene.text}
+        </p>
+      )}
       <button
         type="button"
         aria-label={`Bekijk hoe het werkt: ${project.title}`}
@@ -222,7 +238,60 @@ export function ProjectBody({ project }: { project: Project }) {
     <div className="flex flex-col gap-6">
       <ProjectShow project={project} />
       <ProjectText project={project} />
+      <ProjectSteps project={project} />
+      <ProjectQuotes project={project} />
       <ProjectStat project={project} className="mt-4" />
+      <ProjectRekenhulp project={project} />
+    </div>
+  );
+}
+
+/** How the opdracht went, in up to three steps; the last one, where it ended, gets the amber line. */
+export function ProjectSteps({ project }: { project: Project }) {
+  const steps = project.steps;
+  if (!steps) return null;
+  return (
+    <ol aria-label="Zo ging het" className="grid grid-cols-3 gap-4 max-w-xl">
+      {steps.map((step, index) => (
+        <li
+          key={step.when}
+          className={cn(
+            'flex flex-col gap-1 pt-3 border-t-2',
+            index === steps.length - 1 ? 'border-amber-500' : 'border-slate-200 dark:border-slate-800'
+          )}
+        >
+          <span className={meta}>{step.when}</span>
+          <span className="text-sm leading-snug text-slate-900 dark:text-white text-pretty">{step.what}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** What the client said: the first quote large, a second one smaller below it. */
+export function ProjectQuotes({ project }: { project: Project }) {
+  const quotes = project.quotes;
+  if (!quotes) return null;
+  return (
+    <div className="flex flex-col gap-6 max-w-xl pt-6 border-t border-slate-200 dark:border-slate-800">
+      {quotes.map((item, index) => (
+        <figure key={item.quote} className="flex flex-col gap-3">
+          <blockquote
+            className={cn(
+              'font-normal text-pretty',
+              index === 0
+                ? 'text-xl sm:text-2xl leading-snug text-slate-900 dark:text-white'
+                : 'text-base leading-relaxed text-slate-700 dark:text-slate-300'
+            )}
+          >
+            “{item.quote}”
+          </blockquote>
+          <figcaption className={meta}>
+            {item.name}
+            {item.role && ` • ${item.role}`}
+          </figcaption>
+        </figure>
+      ))}
     </div>
   );
 }
@@ -236,6 +305,13 @@ export function ProjectStat({ project, className }: { project: Project; classNam
       {begin.line}
     </Stat>
   );
+}
+
+/** The optional mail example belongs to Operatie Kopwerk, never to the visitor's general offer. */
+export function ProjectRekenhulp({ project }: { project: Project }) {
+  const figure = project.begin?.figure;
+  const minuten = figure?.unit === 'min' ? Number(figure.value) : NaN;
+  return project.slug === 'operatie-kopwerk' && minuten > 0 ? <Rekenhulp minuten={minuten} /> : null;
 }
 
 /** The opdracht's two or three sentences. */
