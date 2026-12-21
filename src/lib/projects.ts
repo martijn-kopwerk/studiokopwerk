@@ -31,6 +31,19 @@ export interface FilmVideo {
   upright: { webm: string; mp4: string; poster?: string };
 }
 
+// A client's words about the opdracht. Only quotes the speaker approved, word for word, with their name and role.
+export interface ProjectQuote {
+  quote: string;
+  name: string;
+  role?: string;
+}
+
+// One step of how the opdracht went, e.g. { when: 'November', what: 'Een klikbare proefversie' }.
+export interface ProjectStep {
+  when: string;
+  what: string;
+}
+
 export interface Project {
   slug: string;
   // Position in the list, as shown: '01', '02', …
@@ -43,6 +56,9 @@ export interface Project {
   media?: ProjectMedia;
   // Optional: a short film that opens from the image.
   film?: FilmScene[];
+  // Optional, beside an image: up to three steps of how it went, and up to two client quotes.
+  steps?: ProjectStep[];
+  quotes?: ProjectQuote[];
   // Optional, beside `film`: the film as one silent video; the scenes then mark where each part starts.
   video?: FilmVideo;
   // Optional: the film scene Begin shows instead of the image, with its own line (a scene's `begin:`).
@@ -191,6 +207,33 @@ export function parseProject(
     video = { wide: pick('liggend'), upright: pick('staand') };
   }
 
+  const list = (key: string, max: number) => {
+    const value = fm[key];
+    if (value === undefined) return undefined;
+    if (!Array.isArray(value) || value.length === 0 || value.length > max) {
+      problems.push(`"${key}" moet een lijst van 1 tot ${max} punten zijn`);
+      return undefined;
+    }
+    if (media?.kind !== 'beeld') problems.push(`"${key}" kan alleen naast een "beeld"`);
+    return value.map((item: unknown) => ((typeof item === 'object' && item) || {}) as Record<string, unknown>);
+  };
+  const field = (fields: Record<string, unknown>, key: string) =>
+    typeof fields[key] === 'string' ? (fields[key] as string).trim() : '';
+
+  const steps = list('verloop', 3)?.map((fields, index) => {
+    const step = { when: field(fields, 'wanneer'), what: field(fields, 'wat') };
+    if (!step.when || !step.what) problems.push(`verloop ${index + 1}: "wanneer" en "wat" zijn allebei nodig`);
+    return step;
+  });
+
+  if (fm.citaten !== undefined && quote) problems.push('kies "citaat" of "citaten", niet allebei');
+  const quotes = list('citaten', 2)?.map((fields, index) => {
+    const item: ProjectQuote = { quote: field(fields, 'citaat'), name: field(fields, 'naam') };
+    if (field(fields, 'rol')) item.role = field(fields, 'rol');
+    if (!item.quote || !item.name) problems.push(`citaat ${index + 1}: "citaat" en "naam" zijn allebei nodig`);
+    return item;
+  });
+
   if (problems.length > 0) {
     throw new Error(`Opdracht "${slug}" (src/content/werk/${slug}/index.md): ${problems.join('; ')}.`);
   }
@@ -206,6 +249,8 @@ export function parseProject(
     film,
     video,
     begin,
+    ...(steps ? { steps } : {}),
+    ...(quotes ? { quotes } : {}),
     Text: module.default,
   };
 }

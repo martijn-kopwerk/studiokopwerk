@@ -44,6 +44,31 @@ describe('parseProject', () => {
     );
   });
 
+  it('takes steps and up to two quotes beside an image', () => {
+    const images = { './foto.webp': '/assets/foto.webp' };
+    const withImage = { ...base, beeld: './foto.webp', alt: 'Een scherm' };
+    const project = parseProject(
+      'verloop',
+      module({
+        ...withImage,
+        verloop: [{ wanneer: 'Oktober', wat: 'De vraag' }],
+        citaten: [{ citaat: 'Een zin.', naam: 'Naam', rol: 'Rol' }, { citaat: 'Nog een.', naam: 'Ander' }],
+      }),
+      images
+    );
+    expect(project.steps).toEqual([{ when: 'Oktober', what: 'De vraag' }]);
+    expect(project.quotes).toEqual([
+      { quote: 'Een zin.', name: 'Naam', role: 'Rol' },
+      { quote: 'Nog een.', name: 'Ander' },
+    ]);
+    expect(() =>
+      parseProject('te-veel', module({ ...withImage, citaten: [{}, {}, {}], verloop: [{ wanneer: 'Mei' }] }), images)
+    ).toThrow(/verloop 1: "wanneer" en "wat" zijn allebei nodig; "citaten" moet een lijst van 1 tot 2 punten zijn/);
+    expect(() => parseProject('zonder-beeld', module({ ...base, citaten: [{ citaat: 'x', naam: 'y' }] }), {})).toThrow(
+      /"citaten" kan alleen naast een "beeld"/
+    );
+  });
+
   it('takes a film beside the image, scene by scene', () => {
     const images = { './foto.webp': '/assets/foto.webp', './scene.webp': '/assets/scene.webp' };
     const withImage = { ...base, beeld: './foto.webp', alt: 'Een scherm' };

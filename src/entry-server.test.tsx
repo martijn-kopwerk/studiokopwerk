@@ -13,12 +13,12 @@ describe('prerendering', () => {
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/" />');
   });
 
-  it('starts with the visitor’s work, then the maker and method, with projects on their own page', () => {
+  it('starts with the visitor’s work, then the maker and method, with a customer example', () => {
     const { html } = render('/');
     // The full stop is the amber dot, but a real one for screen readers and search
     expect(html).toMatch(/<h1[^>]*>Zien wat wérkt<span[^>]*><span class="sr-only">.<\/span>/);
-    expect(html).toContain('Proefversie met verzonnen gegevens');
-    expect(html).toContain('Hoe gaat het met je team?');
+    expect(html).toContain('Probeer het zelf · Alle gegevens zijn verzonnen');
+    expect(html).toContain('Van mail naar offerte');
     expect(html).toContain('aria-label="Kies een voorbeeld"');
     expect(html.indexOf('id="proberen"')).toBeLessThan(html.indexOf('id="knelt"'));
     const ids = ['knelt', 'martijn', 'werkwijze'];
@@ -38,8 +38,15 @@ describe('prerendering', () => {
     // The loop is a real list of the three steps; the frictions and their answers read without the script
     expect(html).toContain('aria-label="Hoe we werken"');
     expect(html).toContain('Jij beslist wat blijft');
-    expect(html).toContain('Je portaal bevat goede informatie, maar is lastig te gebruiken');
-    expect(html).toContain('Voor één klantvraag zoek je in drie verschillende programma’s');
+    expect(html).toContain('Klanten bellen me voor een kopie van een factuur.');
+    expect(html).toContain('Komt die bank nou de vijfde of de twaalfde?');
+  });
+
+  it('links to the XLABS film on Werk without embedding another player', () => {
+    const { html } = render('/');
+    const hasEmc = projects.some(project => project.slug === 'emc');
+    expect(html.includes('href="/werk#emc"')).toBe(hasEmc);
+    expect(html).not.toContain('<video');
   });
 
   it('renders the 404 page for unknown paths and keeps it out of search results', () => {
@@ -100,9 +107,9 @@ describe('header and footer', () => {
     expect(html).toContain('Of mail zelf');
     expect(html).toContain('href="mailto:hallo@studiokopwerk.nl?subject=Waar%20het%20knelt"');
     expect(html).toContain('KvK 42154955');
-    // The hero, the slot and the compact bar (hidden until you scroll back up): nothing in between
+    // The hero, open invitation, slot and compact bar
     expect(html.split('aria-haspopup="dialog"').length - 1).toBe(4);
-    expect(html).toContain('Is er bij jou iets anders onnodig lastig?');
+    expect(html).toContain('Waar was jij gisteren langer mee bezig dan je lief was?');
     if (projects.length > 0) expect(render('/werk').html).toContain('Wat zou jouw werk eenvoudiger maken?');
     expect(render('/over').html).toContain('Je mail komt bij mij binnen en ik lees hem zelf.');
     if (projects.length > 0) expect(render('/werk').html).toContain('Op de tekentafel');

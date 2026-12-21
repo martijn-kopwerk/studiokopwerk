@@ -1,3 +1,6 @@
+import { OpenUitnodiging } from '../components/OpenUitnodiging';
+import { Link } from 'wouter';
+import { Icon } from '../components/ui/Icon';
 import { Proefversie } from '../components/Proefversie';
 import { projects } from '../lib/projects';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -22,7 +25,8 @@ const markerRight = 'lg:left-[calc(-50cqw-4.5rem)]';
 
 // When the dot has landed on the K's vertex (animate-dot-land: 1.9s delay, 0.8s), it flies on to the full stop.
 const LANDED_MS = 2700;
-const STOP = { knelt: 0, martijn: 1, werkwijze: 2 } as const;
+const emc = projects.find(project => project.slug === 'emc');
+const STOP = { knelt: 0, xlabs: 1, martijn: 2, werkwijze: 3 } as const;
 
 /**
  * Begin is the front door and a short walk: the promise, the visitor's work, who you talk to
@@ -60,13 +64,12 @@ export function Home() {
 
   return (
     <main id="inhoud" className="relative z-10 w-full max-w-7xl mx-auto pl-14 pr-6 sm:px-10 flex-1 pb-8">
-      {/* The visitor's question leads. Projects have their own page and are never selected here automatically. */}
       <section
         aria-labelledby="hero-title"
-        className="sm:pl-14 pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20 grid lg:grid-cols-2 items-center gap-10 lg:gap-14"
+        className="sm:pl-14 pt-5 sm:pt-12 lg:pt-16 pb-6 sm:pb-14 grid lg:grid-cols-2 items-center gap-8 lg:gap-14"
       >
         <div className="flex flex-col min-w-0 items-start text-left">
-          <div className="w-full max-w-4xl flex flex-col items-start gap-5 sm:gap-6 motion-safe:animate-rise [--rise-from:12px]">
+          <div className="w-full max-w-4xl flex flex-col items-start gap-4 sm:gap-6 motion-safe:animate-rise [--rise-from:12px]">
             <Typography variant="eyebrow" as="p">
               Studio Kopwerk
             </Typography>
@@ -95,10 +98,10 @@ export function Home() {
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Je weet dat iets slimmer kan. Maar hoe dan?
+                Je klant heeft het al gemaild. Waarom zou je het nog eens overtypen?
               </Typography>
-              <Typography variant="sublead" className="max-w-2xl text-pretty">
-                Laat me zien hoe je werkt. Of je nu een duidelijkere website wilt, een prettiger portaal of minder wilt overtypen, ik maak met AI een proefversie die je zelf kunt proberen.
+              <Typography variant="sublead" className="max-w-md text-pretty">
+                Ik ben Martijn. Ik ontwerp websites en portalen en help ondernemers van dubbel werk af. Met AI maak ik een proefversie die je zelf kunt proberen.
               </Typography>
             </div>
           </div>
@@ -106,62 +109,65 @@ export function Home() {
           {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
           <div data-tekentafel-vertex aria-hidden="true" className="self-stretch h-8 sm:h-10 shrink-0" />
 
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <ContactButton />
-            <a href="#proberen" className="text-sm font-medium text-slate-800 dark:text-slate-200 hover:underline underline-offset-4"
-              onClick={event => {
-                event.preventDefault();
-                const demo = document.getElementById('proberen');
-                demo?.scrollIntoView({ block: 'center' });
-                demo?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]')?.focus({ preventScroll: true });
-              }}>Probeer het zelf ↓</a>
+            <a href="#knelt" className="hidden sm:inline-flex items-center gap-2 min-h-11 text-sm font-medium text-slate-800 dark:text-slate-200 hover:underline underline-offset-4">
+              Meer voorbeelden ↓
+            </a>
           </div>
         </div>
         <Proefversie />
       </section>
 
-      {/* Recognition and an explorable possibility first; then the maker and how to begin. */}
-      <Block
-        id="knelt"
-        title="Wat wil je eenvoudiger maken?"
-        media={<KnelpuntKiezer />}
-        mediaSide="right"
-        mediaFirst={false}
-        align="start"
-        zoneRef={zone(STOP.knelt)}
-        markerRef={stop(STOP.knelt)}
-      >
-        <p>
-          Vaak zit het in iets wat je al jaren zo doet. Je tikt dezelfde gegevens twee keer in. Of je legt elke week uit waar iets staat. Herken je een van deze situaties?
-        </p>
-      </Block>
+      <section ref={zone(STOP.knelt)} aria-labelledby="knelt" className="sm:ml-14 py-10 sm:py-16 kopwerk-reveal">
+        <Typography variant="h2" as="h2" id="knelt" className="relative text-balance scroll-mt-24">
+          <span ref={stop(STOP.knelt)} aria-hidden="true" className={marker} />
+          Komt dit je bekend voor?
+        </Typography>
+        <p className={cn(prose, 'mt-3 mb-8')}>Kies een situatie. Ik laat je zien wat ik zou maken.</p>
+        <KnelpuntKiezer />
+        <OpenUitnodiging />
+      </section>
 
-      {projects.some(project => project.slug === 'emc') && (
-        <section className="sm:ml-14 my-10 sm:my-16 max-w-2xl" aria-labelledby="xlabs">
-          <Typography variant="eyebrow" as="p">Uit mijn werk voor XLABS</Typography>
-          <Typography variant="h2" as="h2" id="xlabs" className="mt-3">Wat zegt zo’n score nou eigenlijk?</Typography>
-          <p className={cn(prose, 'my-5')}>Als leidinggevende wil je weten waarom een score daalt. Waar lopen je mensen tegenaan? Voor XLABS maakte ik een klikbare proefversie van hun portaal, zodat ze konden testen of je dat ook zonder technische kennis kunt ontdekken.</p>
-          <NextLink href="/werk">Bekijk het ontwerp voor XLABS</NextLink>
-        </section>
+      {emc && (
+        <Block
+          id="xlabs"
+          title="Wat zegt een score van 69?"
+          media={emc.media?.kind === 'beeld' && (
+            <Link href="/werk#emc" aria-label="Naar de XLABS-film op Werk" className="group relative block rounded-2xl overflow-hidden">
+              <img src={emc.media.image} alt={emc.media.alt} loading="lazy" decoding="async" className="aspect-[4/3] object-cover w-full" />
+              <span className="inline-flex items-center gap-2 absolute bottom-4 left-4 rounded-lg bg-slate-950/90 text-white px-4 py-3 text-sm font-medium group-hover:bg-slate-800">
+                <Icon name="play" className="text-amber-400" /> Bekijk de film op Werk
+              </span>
+            </Link>
+          )}
+          mediaSide="right"
+          mediaFirst={false}
+          zoneRef={zone(STOP.xlabs)}
+          markerRef={stop(STOP.xlabs)}
+        >
+          <p>Stel, je medewerkers geven hun digitale werkplek 69 van de 100 punten. Komt dat door trage laptops? Of duurt het te lang voordat iemand van de helpdesk opneemt?</p>
+          <p>Voor XLABS ontwierp en bouwde ik de nieuwe versie van het EMC. Een leidinggevende kan nu vanaf die ene score doorklikken en zien waar het team tegenaan loopt. In december heb ik het opgeleverd.</p>
+          <NextLink className="self-start" href="/werk#emc">Bekijk het werk voor XLABS</NextLink>
+        </Block>
       )}
 
       <Block
         id="martijn"
-        title="Je spreekt altijd met mij"
-        media={<Portret className="w-48 sm:w-64 lg:w-80 lg:self-center" />}
+        title="Een dag per week terug."
+        media={<Portret className="w-56 sm:w-72 lg:w-88 lg:self-center" />}
         zoneRef={zone(STOP.martijn)}
         markerRef={stop(STOP.martijn)}
       >
-        <p>
-          Ik ben Martijn. Een collega van me zat elke week dezelfde rapportages te maken. Ik liet de computer dat werk doen. Dat scheelde hem een dag per week.
-        </p>
-        <p>Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Ik ben nog steeds nieuwsgierig naar hoe mensen werken. Dus als je me mailt, wil ik vooral weten hoe het er bij jou aan toegaat.</p>
-        <NextLink className="self-start" href="/over">Lees wie ik ben</NextLink>
+        <p>Een collega van me maakte elke week dezelfde rapportages. Toen ik de computer dat werk liet doen, hield hij ineens een hele dag over.</p>
+        <p>Ik ben Martijn Fieten. Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Inmiddels werk ik ruim vijftien jaar aan digitale dienstverlening.</p>
+        <p>Het liefst schuif ik even bij je aan. Zodra je zegt ‘dan zet ik dit nog even in Excel’ word ik nieuwsgierig.</p>
+        <NextLink className="self-start" href="/over">Meer over mij</NextLink>
       </Block>
 
       <Block
         id="werkwijze"
-        title="AI maakt, jij beslist"
+        title="Eerst zelf proberen."
         display
         media={<Rondgang className="mx-auto lg:mx-0 lg:ml-auto" />}
         mediaSide="right"
@@ -169,12 +175,10 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>
-          We kiezen samen één ding dat je wilt verbeteren. Vooraf spreken we af wat ik maak, wat het kost en wanneer je het kunt proberen.
-        </p>
-        <p>Jij probeert de proefversie. We kijken samen wat werkt en wat anders moet. Daarna beslis je of je verder wilt.</p>
-        <p>AI helpt bij het maken. Ik bewaak de kwaliteit.</p>
-        <NextLink className="self-start" href="/aanpak">Lees hoe we werken</NextLink>
+        <p>Het eerste gesprek is vrijblijvend. Samen kiezen we één stukje van je werk om uit te proberen. In de offerte zet ik wat ik maak, wat het kost en wanneer je het kunt proberen.</p>
+        <p>Na je akkoord bouw ik met AI een proefversie met verzonnen gegevens. Jij probeert die uit met je collega’s. Wat ontbreekt er nog? Wat kan er juist uit?</p>
+        <p>We stellen de proefversie bij zoals afgesproken. Wil je hem dagelijks gebruiken? Dan maken we daar aparte afspraken over.</p>
+        <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
 
     </main>

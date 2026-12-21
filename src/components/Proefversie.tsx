@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Icon } from './ui/Icon';
 import { cn } from '../lib/utils';
 
 const scores = [
@@ -45,8 +46,8 @@ function Dashboard() {
   }
   return (
     <>
-      <h3 className={heading}>Hoe gaat het met je team?</h3>
-      <p>Juni vergeleken met mei. Welke score valt je op?</p>
+      <h3 className={heading}>Waarom daalt de score?</h3>
+      <p>Je collega’s geven samenwerken een 5,4. Vorige maand was dat nog een 6,7.</p>
       <div className="divide-y divide-slate-200 dark:divide-white/15">
         {scores.map((score, i) => {
           const down = score.delta.startsWith('−');
@@ -67,24 +68,98 @@ function Dashboard() {
           );
         })}
       </div>
-      <p className="text-xs">Kies een score en kijk wat er speelt.</p>
+      <p className="text-xs">Kies een score om te zien wat er speelt.</p>
     </>
   );
 }
 
+const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+const lunchPrice = 12.5;
+const delivery = 15;
+const originalCount = 18;
+
 function Offerte() {
-  const [step, setStep] = useState(0);
+  const [count, setCount] = useState(originalCount);
+  const [step, setStep] = useState<'mail' | 'offerte' | 'antwoord'>('mail');
+  const total = euro.format(count * lunchPrice + delivery);
+  const next = { mail: 'offerte', offerte: 'antwoord', antwoord: 'mail' } as const;
+  const labels = { mail: 'Maak een offerte', offerte: 'Bekijk je antwoord', antwoord: 'Opnieuw proberen' };
+  const quantityButton = 'size-11 rounded-lg text-xl hover:bg-amber-100 hover:text-slate-950 disabled:opacity-30';
+
   return (
     <>
-      <h3 className={heading}>{['Een mail van Eva', 'Er mist nog iets', 'Een eerste opzet'][step]}</h3>
-      {step === 0 && <blockquote className="border-l-2 border-amber-500 pl-4">Kun je bij ons in Haren een middag over AI geven voor 14 collega’s? Graag met voorbeelden uit ons eigen werk.</blockquote>}
-      {step === 1 && <><p>Workshop AI · Haren · 14 personen · één middag</p><p>Wanneer wil Eva de workshop houden? Je vraagt het haar even. 12 maart komt goed uit.</p></>}
-      {step === 2 && <><p>Hoi Eva, op 12 maart kom ik bij jullie in Haren. In één middag oefenen jullie met z’n veertienen hoe je AI kunt gebruiken voor vragen uit je eigen werk.</p><p>De prijs en voorwaarden bepaal je zelf. Er is niets verstuurd.</p></>}
-      <button className={action} onClick={() => setStep((step + 1) % 3)}>
-        {['Haal de afspraken eruit', 'Vul 12 maart in en bekijk de tekst', 'Opnieuw beginnen'][step]}
-      </button>
+      <div key={step} className="flex flex-col gap-4 motion-safe:animate-rise [--rise-from:6px] [animation-duration:0.35s]">
+        {step === 'mail' && (
+          <>
+            <h3 className={heading}>Van mail naar offerte</h3>
+            <div className="rounded-2xl bg-slate-50 dark:bg-white/5 p-4 sm:p-5">
+              <div className="flex items-center gap-3 mb-4">
+                <span aria-hidden="true" className="grid place-items-center rounded-full size-10 bg-amber-100 text-amber-950 font-semibold">EV</span>
+                <div>
+                  <p className="font-semibold">Eva de Vries</p>
+                  <p className="text-xs text-subtle dark:text-slate-300">Lunch op vrijdag</p>
+                </div>
+                <span className="ml-auto text-xs text-subtle dark:text-slate-400">09.14</span>
+              </div>
+              <p className="text-[0.9375rem] sm:text-base leading-relaxed">Hoi, kunnen jullie vrijdag om <Mark>12 uur</Mark> een lunch bezorgen voor <Mark>18 mensen</Mark> in <Mark>Haren</Mark>? Wat kost dat inclusief bezorgen?</p>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">€ 12,50 per lunch · € 15 bezorgkosten</p>
+          </>
+        )}
+        {step === 'offerte' && (
+          <>
+            <h3 className={heading}>Lunch in Haren</h3>
+            <p>Vrijdag om 12.00 uur · Eva de Vries</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span>Aantal personen</span>
+              <div className="flex items-center rounded-xl border border-slate-300 dark:border-slate-600">
+                <button aria-label="Eén persoon minder" className={quantityButton} disabled={count <= 1} onClick={() => setCount(count - 1)}>−</button>
+                <span className="w-9 text-center font-semibold tabular-nums">{count}</span>
+                <button aria-label="Eén persoon meer" className={quantityButton} disabled={count >= 99} onClick={() => setCount(count + 1)}>+</button>
+              </div>
+            </div>
+            <div className="grid grid-cols-[1fr_auto] gap-2 tabular-nums">
+              <span>{count} × € 12,50</span><span className="text-right">{euro.format(count * lunchPrice)}</span>
+              <span>Bezorgen</span><span className="text-right">{euro.format(delivery)}</span>
+            </div>
+            <div className="flex justify-between gap-2 border-t border-slate-200 dark:border-white/20 pt-3 font-semibold text-lg"><span>Totaal</span><span>{total}</span></div>
+          </>
+        )}
+        {step === 'antwoord' && (
+          <>
+            <h3 className={heading}>Klaar om na te lezen</h3>
+            <div className="rounded-2xl bg-slate-50 dark:bg-white/5 p-4 sm:p-5 space-y-3">
+              <p>Hoi Eva,</p>
+              <p>Vrijdag om 12.00 uur kunnen we de lunch bezorgen in Haren. Voor {count === 1 ? '1 persoon' : count + ' personen'} kom je inclusief bezorging uit op <Mark>{total}</Mark>.</p>
+              <p>Waar in Haren mogen we zijn?</p>
+            </div>
+            <p className="text-xs">Dit is een concept. Er wordt niets verstuurd.</p>
+          </>
+        )}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-auto">
+        <button className="inline-flex items-center gap-3 px-4 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold rounded-xl"
+          onClick={() => {
+            if (step === 'antwoord') setCount(originalCount);
+            setStep(next[step]);
+          }}>
+          {labels[step]}<Icon name={step === 'antwoord' ? 'restart' : 'arrow-right'} />
+        </button>
+        {step !== 'mail' && (
+          <button className={action} onClick={() => {
+            if (step === 'offerte') setCount(originalCount);
+            setStep(step === 'offerte' ? 'mail' : 'offerte');
+          }}>
+            {step === 'offerte' ? 'Terug naar de mail' : 'Aantal aanpassen'}
+          </button>
+        )}
+      </div>
     </>
   );
+}
+
+function Mark({ children }: { children: string }) {
+  return <mark className="text-inherit bg-transparent shadow-[inset_0_-0.42em_0_#fbbf2459]">{children}</mark>;
 }
 
 function Opstelling() {
@@ -107,25 +182,28 @@ function Opstelling() {
   );
 }
 
-const examples = { Dashboard, Offerte, Opstelling };
+const examples = { Offerte, Dashboard, Opstelling };
+type ExampleName = keyof typeof examples;
 
 export function Proefversie() {
-  const [example, choose] = useState<keyof typeof examples>('Dashboard');
+  const [example, choose] = useState<ExampleName>('Offerte');
   const Example = examples[example];
   return (
     <section id="proberen" aria-label="Probeer het zelf" className="w-full min-w-0 max-w-xl scroll-mt-24 text-slate-900 dark:text-slate-100">
-      <div role="group" aria-label="Kies een voorbeeld" className="flex justify-center mb-4">
-        {Object.keys(examples).map(name => (
-          <button key={name} aria-pressed={name === example} onClick={() => choose(name as keyof typeof examples)}
-            className="min-h-11 rounded-full px-2 min-[390px]:px-3 sm:px-5 text-xs sm:text-sm font-medium aria-pressed:bg-slate-900 aria-pressed:text-white dark:aria-pressed:bg-white dark:aria-pressed:text-slate-900 hover:underline underline-offset-4">
-            {name}
-          </button>
-        ))}
+      <div className="overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 shadow-[0_12px_42px_rgba(15,23,42,0.07)] dark:shadow-none">
+        <div role="group" aria-label="Kies een voorbeeld" className="grid grid-cols-[1fr_1.2fr_1.1fr] mx-3 sm:mx-7 border-b border-slate-200 dark:border-slate-700">
+          {(Object.keys(examples) as ExampleName[]).map(name => (
+            <button type="button" key={name} aria-pressed={name === example} onClick={() => choose(name)}
+              className="min-h-13 sm:min-h-16 border-b-2 border-transparent text-xs min-[370px]:text-sm font-medium text-subtle dark:text-slate-400 aria-pressed:border-amber-500 aria-pressed:text-slate-950 dark:aria-pressed:text-white hover:text-slate-950 dark:hover:text-white focus-visible:-outline-offset-4">
+              {name}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" aria-atomic="true" className="flex flex-col justify-center gap-5 sm:min-h-[23rem] p-4 min-[390px]:p-5 sm:p-7 text-sm leading-relaxed">
+          <Example />
+        </div>
       </div>
-      <div aria-live="polite" aria-atomic="true" className="flex flex-col items-stretch justify-center gap-4 min-h-80 p-4 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/15 shadow-xl shadow-slate-900/5 text-sm leading-relaxed">
-        <Example />
-      </div>
-      <p className="mt-4 text-center text-xs text-slate-600 dark:text-slate-300">Proefversie met verzonnen gegevens</p>
+      <p className="mt-4 text-center text-xs text-slate-600 dark:text-slate-300">Probeer het zelf · Alle gegevens zijn verzonnen</p>
     </section>
   );
 }

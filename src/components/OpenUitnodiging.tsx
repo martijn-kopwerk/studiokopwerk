@@ -54,14 +54,16 @@ function KortereRoute() {
 
 export function OpenUitnodiging() {
   return (
-    <section aria-labelledby="iets-anders" className="w-full pt-3 flex flex-col items-start gap-4">
-      <KortereRoute />
-      <h3 id="iets-anders" className="font-display font-medium text-xl sm:text-2xl leading-snug tracking-heading text-slate-900 dark:text-white">
-        Is er bij jou iets anders onnodig lastig?
-      </h3>
-      <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
-        Vertel me hoe het nu gaat. Ik denk met je mee over wat eenvoudiger, mooier of sneller kan.
-      </p>
+    <section aria-labelledby="iets-anders" className="mt-10 sm:mt-16 border-y border-slate-200 dark:border-slate-800 py-6 sm:py-8 flex flex-wrap items-center gap-6 lg:gap-10">
+      <div className="hidden lg:block w-40"><KortereRoute /></div>
+      <div className="flex-1 min-w-[min(100%,18rem)]">
+        <h3 id="iets-anders" className="font-display font-medium text-xl sm:text-2xl tracking-heading text-slate-900 dark:text-white">
+          Bij jou gaat het vast weer anders.
+        </h3>
+        <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+          Waar was jij gisteren langer mee bezig dan je lief was?
+        </p>
+      </div>
       <ContactButton />
     </section>
   );

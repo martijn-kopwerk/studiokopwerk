@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SchetsVoorbeeld } from './SchetsVoorbeeld';
 import { Tekentafel } from './werk/Tekentafel';
 import { Icon } from './ui/Icon';
 import { cn } from '../lib/utils';
@@ -69,15 +70,21 @@ const schetsen: Record<SchetsNaam, { lijnen: string[]; eindpunt: [number, number
 };
 
 export function KnelpuntSchets({ naam, className }: { naam: SchetsNaam; className?: string }) {
-  const [ronde, setRonde] = useState(0);
+  const [trying, setTrying] = useState(false);
   const schets = schetsen[naam];
   return (
-    <figure className={cn('w-full max-w-md rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-5 sm:p-6', className)}>
-      <Tekentafel key={ronde} strokes={schets.lijnen} eindpunt={schets.eindpunt} loop={false} className="w-full" />
-      <button type="button" onClick={() => setRonde(ronde + 1)} className="mt-3 inline-flex items-center gap-2 rounded-lg py-2 text-sm text-subtle dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-        <Icon name="restart" className="size-4" />
-        Teken opnieuw
+    <figure className={cn('w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900 p-4 sm:px-6', className)}>
+      <button type="button" aria-expanded={trying} onClick={() => setTrying(!trying)}
+        className="group block w-full text-sm font-medium text-left">
+        <span className="flex items-center justify-between gap-2 min-h-11">
+          {trying ? 'Terug naar de schets' : 'Probeer het uit'}
+          <span className="grid place-items-center size-8 rounded-lg bg-amber-400 group-hover:bg-amber-300 text-slate-950">
+            <Icon name={trying ? 'restart' : 'arrow-right'} />
+          </span>
+        </span>
+        {!trying && <Tekentafel strokes={schets.lijnen} eindpunt={schets.eindpunt} duration={2800} className="w-full max-w-80 mx-auto" />}
       </button>
+      {trying && <div className="pt-3"><SchetsVoorbeeld naam={naam} /></div>}
     </figure>
   );
 }

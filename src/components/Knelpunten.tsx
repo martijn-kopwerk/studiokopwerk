@@ -1,153 +1,104 @@
-import { useEffect, useId, useState } from 'react';
-import { CapsuleButton } from './ui/CapsuleButton';
+import { useId, useState } from 'react';
 import { Icon } from './ui/Icon';
 import { KnelpuntSchets, type SchetsNaam } from './KnelpuntSchets';
 import { mailtoHref } from '../lib/contact';
 import { hairline } from '../lib/raster';
 import { cn } from '../lib/utils';
-import { OpenUitnodiging } from './OpenUitnodiging';
 
-export interface Knelpunt {
+interface Knelpunt {
   knelt: string;
-  // The same short wording is shown on the website and used in the mail subject.
-  label?: string;
+  label: string;
   maken: string;
-  aanpak?: string;
-  // An explorable sketch of a possible approach, shown when the friction is chosen.
-  schets?: SchetsNaam;
+  aanpak: string;
+  schets: SchetsNaam;
 }
 
-// Five concrete work situations, chosen with Martijn. Labels also become the mail subject.
+// Illustrative situations in the visitor’s own words. Only the short label goes in the subject.
 export const knelpunten: Knelpunt[] = [
   {
-    knelt: 'Je portaal bevat goede informatie, maar is lastig te gebruiken',
-    maken: 'Mensen vinden sneller wat ze nodig hebben en kunnen verder zonder steeds uitleg te vragen.',
-    aanpak: 'Ik kijk waar gebruikers vastlopen en ontwerp een duidelijkere indeling. Met AI werk ik die uit tot een proefversie die je zelf kunt proberen.',
-    schets: 'portaal',
-  },
-  {
-    knelt: 'Elke offerte is maatwerk, maar het uitwerken kost veel tijd',
-    maken: 'Een offerte speciaal voor jouw klant, met veel minder tijd voor het uitwerken.',
-    aanpak: 'Ik kijk hoe je offertes maakt. Ik maak een proefversie waarin AI de klantvraag uitwerkt met jouw aanbod en afspraken. Jij controleert inhoud en prijs.',
-    schets: 'offerte',
-  },
-  {
-    knelt: 'Je werk is goed, maar je website maakt dat niet duidelijk',
-    maken: 'Bezoekers begrijpen wat je doet, of je hen kunt helpen en hoe ze je kunnen bereiken.',
-    aanpak: 'Ik verdiep me in je bedrijf en de vragen van je klanten. Met AI werk ik het verhaal en ontwerp uit tot een website die je kunt proberen.',
-    schets: 'website',
-  },
-  {
-    knelt: 'Je medewerkers houden eigen lijstjes naast het systeem bij',
-    maken: 'Minder dubbel bijhouden. Samen zien wat nog moet, wat loopt en wat klaar is.',
-    aanpak: 'Ik onderzoek waarom de lijstjes nodig zijn en ontwerp een passend overzicht. We proberen waar AI helpt bij het verwerken van updates.',
+    knelt: 'Net de planning rondgestuurd. Belt er een monteur dat hij ziek is.',
+    label: 'De planning bijhouden',
+    maken: 'Wie kan de klus van morgen overnemen?',
+    aanpak: 'Ik zou beginnen met één werkbon. Je ziet wie er in de buurt nog tijd heeft. Kies je een collega, dan staat de klus meteen in de juiste planning.',
     schets: 'werkoverzicht',
   },
   {
-    knelt: 'Voor één klantvraag zoek je in drie verschillende programma’s',
-    maken: 'Minder zoeken en schakelen voordat je een klant kunt helpen.',
-    aanpak: 'We kiezen welke bronnen nodig zijn. Ik maak een proefversie waarin AI de informatie samenbrengt en een antwoord voorbereidt. Jij kijkt het na.',
+    knelt: 'Voor een nieuwe offerte kopieer ik een oude. Laatst stond de vorige klant er nog in.',
+    label: 'Offertes maken',
+    maken: 'Begin met de aanvraag van deze klant.',
+    aanpak: 'De naam en de maten komen uit de mail. De prijs komt uit je eigen prijslijst. Ontbreekt er iets? Dan kun je meteen een vraag klaarzetten.',
+    schets: 'offerte',
+  },
+  {
+    knelt: 'Klanten bellen me voor een kopie van een factuur. Die staat al in het portaal.',
+    label: 'Facturen terugvinden',
+    maken: 'Zet de laatste factuur op het eerste scherm.',
+    aanpak: 'Je klant logt in en kan de factuur direct downloaden. Ik zou een paar klanten vragen om ook die van vorige maand op te zoeken. Lukt dat zonder uitleg?',
+    schets: 'portaal',
+  },
+  {
+    knelt: 'Op mijn site staan alleen complete badkamers. Ik vervang ook gewoon een douchecabine.',
+    label: 'Welke klussen we aannemen',
+    maken: 'Laat de kleine klussen ook zien.',
+    aanpak: 'Zet op je site een losse douche naast een complete badkamer. Bij elke klus laat je zien wat je doet en wat je nodig hebt om een prijs te kunnen geven.',
+    schets: 'website',
+  },
+  {
+    knelt: 'Mijn klant hangt aan de lijn. Komt die bank nou de vijfde of de twaalfde?',
+    label: 'Levertijden opzoeken',
+    maken: 'De leverdatum staat bij de bestelling.',
+    aanpak: 'Je ziet welke datum de leverancier heeft bevestigd en wat eerder nog een schatting was. Wil je het even nalezen? De mail staat erbij.',
     schets: 'plek',
   },
 ];
 
-/**
- * Each friction as a couplet: what knelt, quiet, and below it what we make for it, in Syne. No table, no
- * column labels: it reads as one sentence turning round, the same on every screen.
- */
-export function Knelpunten({ items = knelpunten }: { items?: Knelpunt[] }) {
+function Uitwerking({ item }: { item: Knelpunt }) {
   return (
-    <dl className={`border-b ${hairline}`}>
-      {items.map(({ knelt, label, maken, aanpak }) => (
-        <div key={knelt} className={cn('flex flex-col gap-1.5 py-5 border-t', hairline)}>
-          <dt className="text-sm sm:text-base leading-relaxed tracking-wide-sm text-subtle dark:text-slate-400 text-pretty">
-            {label ?? knelt}
-          </dt>
-          <dd className="relative pl-7 font-display font-medium text-lg sm:text-xl leading-snug text-pretty text-slate-900 dark:text-white">
-            <Icon
-              name="corner-down-right"
-              className="absolute left-0 top-[calc(0.5lh-0.5rem)] size-4 text-slate-400 dark:text-slate-500"
-            />
-            {maken}
-            {aanpak && <p className="mt-3 font-sans font-normal text-sm leading-relaxed text-slate-700 dark:text-slate-300">{aanpak}</p>}
-          </dd>
-        </div>
-      ))}
-    </dl>
+    <div className="flex flex-col items-start gap-4 motion-safe:animate-rise [--rise-from:6px] [animation-duration:0.4s]">
+      <h3 className="font-display font-medium text-2xl sm:text-3xl tracking-heading leading-tight text-balance">{item.maken}</h3>
+      <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">{item.aanpak}</p>
+      <KnelpuntSchets naam={item.schets} />
+      <a href={mailtoHref(item.label)} className="inline-flex items-center gap-2 min-h-11 text-sm font-medium underline underline-offset-4 decoration-amber-500 hover:decoration-2">
+        Mail me hierover <Icon name="arrow-up-right" />
+      </a>
+    </div>
   );
 }
 
-/**
- * The frictions to choose from (design system: "Wat we maken", on the website). Each friction is a button; choosing
- * one shows what we make for it and "Vertel het in een mail", which opens the mail with that friction in the subject.
- * No form, one choice. Before the script runs it is the plain list of pairs, so it reads the same without it.
- * All five situations start closed, so visitors can scan the complete choice before opening an example.
- */
-export function KnelpuntKiezer({ items = knelpunten }: { items?: Knelpunt[] }) {
-  const [interactive, setInteractive] = useState(false);
-  const [gekozen, setGekozen] = useState<number | null>(null);
+export function KnelpuntKiezer() {
+  const [selected, select] = useState(0);
   const id = useId();
-
-  useEffect(() => setInteractive(true), []);
-
-  if (!interactive) return <><Knelpunten items={items} /><OpenUitnodiging /></>;
-
   return (
-    <div className="flex flex-col items-start gap-6">
-      <ul className={`w-full border-b ${hairline}`}>
-        {items.map(({ knelt, label, maken, aanpak, schets }, index) => {
-          const open = gekozen === index;
-          return (
-            <li
-              key={knelt}
-              className={cn('border-t', hairline)}
-            >
-              <button
-                type="button"
-                aria-expanded={open}
-                aria-controls={`${id}-${index}`}
-                onClick={() => setGekozen(open ? null : index)}
-                className={cn(
-                  'group w-full grid grid-cols-[1.25rem_minmax(0,1fr)] gap-3 py-5 text-left rounded-2xl text-sm sm:text-base leading-relaxed tracking-wide-sm text-pretty transition-colors duration-300 ease-kopwerk motion-reduce:transition-none',
-                  open
-                    ? 'text-slate-900 dark:text-white'
-                    : 'text-subtle dark:text-slate-400 hover:text-slate-900 dark:hover:text-white',
-                )}
-              >
-                {/* A hollow ring that fills amber when chosen: the shape says it as well as the colour */}
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'mt-[calc(0.5lh-0.4375rem)] size-3.5 rounded-full border transition-[background-color,border-color,box-shadow] duration-500 ease-kopwerk motion-reduce:transition-none',
-                    open
-                      ? 'border-amber-500 bg-amber-500'
-                      : 'border-slate-500 dark:border-slate-400 group-hover:border-slate-900 dark:group-hover:border-white',
-                  )}
-                />
-                {label ?? knelt}
-              </button>
-              <div id={`${id}-${index}`} hidden={!open} className="sm:pl-8 pb-8">
-                <div className="flex flex-col items-start gap-6 motion-safe:animate-rise [--rise-from:10px] [animation-duration:0.6s]">
-                  <p className="relative pl-7 font-display font-medium text-lg sm:text-xl leading-snug text-pretty text-slate-900 dark:text-white">
-                    <Icon
-                      name="corner-down-right"
-                      className="absolute left-0 top-[calc(0.5lh-0.5rem)] size-4 text-slate-400 dark:text-slate-500"
-                    />
-                    {maken}
-                  </p>
-                  {aanpak && <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">{aanpak}</p>}
-                  <CapsuleButton href={mailtoHref(label ?? knelt)} className="w-auto">
-                    Vertel het in een mail
-                  </CapsuleButton>
-                  {schets && <KnelpuntSchets naam={schets} />}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      <OpenUitnodiging />
-
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 text-slate-900 dark:text-white">
+      <div>
+        <div className="hidden lg:block">
+          {knelpunten.map((item, index) => (
+            <button type="button" key={item.schets} aria-pressed={selected === index} aria-controls={id}
+              onClick={() => select(index)}
+              className={cn('group w-full flex items-center gap-4 border-t last:border-b py-6 text-left text-lg leading-snug text-pretty transition-colors', hairline,
+                selected === index ? 'font-medium' : 'text-subtle dark:text-slate-400 hover:text-slate-900 dark:hover:text-white')}>
+              <span className={cn('shrink-0 size-3.5 rounded-full border', selected === index ? 'bg-amber-500 border-amber-500' : 'border-slate-400')} />
+              <span className="flex-1">{item.knelt}</span>
+              <Icon name="arrow-right" className={cn('size-5', selected !== index && 'opacity-0 group-hover:opacity-100')} />
+            </button>
+          ))}
+        </div>
+        {/* Native disclosures keep each explanation next to its question on narrow screens. */}
+        <div className="lg:hidden">
+          {knelpunten.map(item => (
+            <details key={item.schets} className={cn('group border-t last:border-b', hairline)}>
+              <summary className="list-none flex items-center gap-4 py-5 cursor-pointer font-medium leading-relaxed [&::-webkit-details-marker]:hidden">
+                {item.knelt}
+                <Icon name="chevron-down" className="ml-auto size-5 group-open:rotate-180 group-open:text-amber-600" />
+              </summary>
+              <div className="pb-6"><Uitwerking item={item} /></div>
+            </details>
+          ))}
+        </div>
+      </div>
+      <div id={id} className="hidden lg:block" aria-live="polite">
+        <Uitwerking key={selected} item={knelpunten[selected]!} />
+      </div>
     </div>
   );
 }
