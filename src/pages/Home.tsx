@@ -174,7 +174,7 @@ export function Home() {
 
       <Block
         id="werkwijze"
-        title="Van idee tot oplevering."
+        title="AI maakt, jij beslist."
         display
         media={<Rondgang className="mx-auto lg:mx-0 lg:ml-auto" />}
         mediaSide="right"

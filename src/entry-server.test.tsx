@@ -24,7 +24,9 @@ describe('prerendering', () => {
     expect(html.indexOf('Je klant heeft alles al gemaild')).toBeLessThan(html.indexOf('Ik ontwerp en bouw websites'));
     expect(html).toContain('href="/aanpak#ai-training"');
     expect(render('/aanpak').html).toContain('id="ai-training"');
-    expect(html).toContain('Van idee tot oplevering.');
+    expect(html).toContain('AI maakt, jij beslist.');
+    expect(html).toContain('En dan weer opnieuw, tot het werkt');
+    expect(html).not.toContain('Ik bouw en lever op');
     expect(html).toContain('aria-label="Kies een voorbeeld"');
     expect(html.indexOf('id="proberen"')).toBeLessThan(html.indexOf('id="knelt"'));
     const ids = ['knelt', 'martijn', 'werkwijze'];

@@ -187,7 +187,7 @@ export function Aanpak() {
         id="werkwijze"
         number="04"
         label="Hoe we werken"
-        title="Hoe gebruik ik AI bij het bouwen?"
+        title="AI maakt, jij beslist"
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
