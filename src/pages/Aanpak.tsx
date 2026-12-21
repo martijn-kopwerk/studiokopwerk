@@ -11,7 +11,7 @@ import { hairline, raster } from '../lib/raster';
 import { cn } from '../lib/utils';
 
 // The stops the amber dot travels past while you read, in document order.
-const STOP = { verloop: 0, vragen: 1, werkwijze: 2 } as const;
+const STOP = { verloop: 0, training: 1, vragen: 2, werkwijze: 3 } as const;
 
 // How an opdracht goes, in the order it happens.
 const stappen: [string, ReactNode][] = [
@@ -38,7 +38,7 @@ const vragen: [string, ReactNode][] = [
   ],
   [
     'Moet ik verstand hebben van AI?',
-    'Nee. Jij weet wat er in een goede offerte hoort. Ik zorg dat je kunt uitproberen hoe je die makkelijker maakt.',
+    'Nee. Ook als je nog nooit met AI hebt gewerkt, kun je meedoen. We stemmen de oefeningen af op wat jij en je collega’s al kunnen.',
   ],
   [
     'Wat gebeurt er met mijn gegevens?',
@@ -117,13 +117,16 @@ export function Aanpak() {
           Zo werken we samen
         </h1>
         <Typography variant="lead" className="max-w-xl text-xl sm:text-2xl md:text-2xl lg:text-2xl text-pretty">
-          Ik kan het hele traject verzorgen, van het eerste idee tot de oplevering. Onderweg probeer je zelf al uit wat ik maak.
+          Wil je iets laten bouwen of wil je met je team beter leren werken met AI? We beginnen met wat je nu veel tijd kost.
         </Typography>
       </div>
 
       {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
       <div data-tekentafel-vertex aria-hidden="true" className="h-12 sm:h-12 shrink-0" />
 
+      <div className="sm:ml-14 mb-8 text-slate-800 dark:text-slate-200">
+        <a href="#ai-training" className="underline underline-offset-4">Direct naar AI-hulp en training ↓</a>
+      </div>
       <Chapter
         id="verloop"
         number="01"
@@ -149,8 +152,22 @@ export function Aanpak() {
       </Chapter>
 
       <Chapter
-        id="vragen"
+        id="ai-training"
         number="02"
+        label="AI-hulp en training"
+        title="Wat wil je morgen anders doen?"
+        zoneRef={zone(STOP.training)}
+        markerRef={stop(STOP.training)}
+      >
+        <p>Misschien gebruik je ChatGPT of Gemini al, maar kost het verbeteren van een antwoord je net zoveel tijd als zelf schrijven. Ik kijk met je mee. Samen maken we een instructie die past bij jouw werk en testen we die op een tweede voorbeeld.</p>
+        <p>Wil je met je team oefenen? In een training pakken we bijvoorbeeld een verzonnen overlegverslag. In tweetallen haal je de afspraken eruit. Daarna laat je AI hetzelfde doen. Wie heeft welke taak op zich genomen? En stond die deadline er eigenlijk wel?</p>
+        <p>We bespreken welke gegevens je weglaat en wat je zelf controleert. Aan het eind heb je een werkwijze die je bij het volgende overleg kunt gebruiken. Een training kun je ook los boeken.</p>
+        <a href="mailto:hallo@studiokopwerk.nl?subject=AI-hulp%20of%20training" className="self-start underline underline-offset-4">Mail me over AI-hulp of een training</a>
+      </Chapter>
+
+      <Chapter
+        id="vragen"
+        number="03"
         label="Vragen"
         title="Wat je wilt weten voor je mailt"
         zoneRef={zone(STOP.vragen)}
@@ -168,9 +185,9 @@ export function Aanpak() {
 
       <Chapter
         id="werkwijze"
-        number="03"
+        number="04"
         label="Hoe we werken"
-        title="Wat doe ik met AI?"
+        title="Hoe gebruik ik AI bij het bouwen?"
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
@@ -230,7 +247,7 @@ function Chapter({
           <span className="font-display font-semibold text-sm text-slate-900 dark:text-white">{number}</span>
           {label}
         </p>
-        <Typography variant="h2" id={id} className="text-balance">
+        <Typography variant="h2" id={id} className="text-balance scroll-mt-24">
           {title}
         </Typography>
       </div>

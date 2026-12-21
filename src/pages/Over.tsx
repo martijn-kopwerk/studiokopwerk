@@ -83,6 +83,12 @@ export function Over() {
         </p>
       </Row>
 
+      <Row id="training" title="Soms is een training genoeg">
+        <p>Mijn achtergrond als leraar komt goed van pas als ik met een team aan de slag ga. Het liefst laat ik twee collega’s dezelfde taak op hun eigen manier doen. Wat doet de een in vijf minuten waar de ander een halfuur mee bezig is?</p>
+        <p>Daar beginnen we. We proberen uit waar AI helpt en wat je liever zelf blijft doen.</p>
+        <a className="underline underline-offset-4" href="/aanpak#ai-training">Lees meer over AI-hulp en training</a>
+      </Row>
+
       <Row id="ervaring" title="Wat ik zelf steeds opnieuw deed">
         <p>
           Voor mijn eigen bedrijf had ik de mail in het ene programma staan en de offerte in het andere. Wilde ik even terugzoeken wat ik met iemand had afgesproken, dan was ik alweer aan het wisselen.

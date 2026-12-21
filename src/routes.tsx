@@ -22,7 +22,7 @@ export interface PageRoute {
 }
 
 const siteDescription =
-  'Studio Kopwerk ontwerpt en bouwt websites en klantportalen en automatiseert terugkerend werk. Van het eerste idee tot de oplevering.';
+  'Martijn bouwt websites en klantportalen, automatiseert terugkerend werk en geeft praktische AI-trainingen aan teams.';
 
 /**
  * Every page is a concrete path, so the build can prerender each one to its own HTML file.
@@ -41,7 +41,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       path: '/aanpak',
       title: 'Aanpak · Studio Kopwerk',
       description:
-        'Hoe ik je idee uitwerk, wat je met een proefversie kunt testen en wat ik oplever voor dagelijks gebruik.',
+        'Van een eerste proefversie tot de oplevering. Ook voor persoonlijke AI-hulp en praktische trainingen voor je team.',
     },
     Page: Aanpak,
     // The proof that it works, once /werk exists

@@ -4,11 +4,21 @@ import { Tekentafel } from './werk/Tekentafel';
 import { Icon } from './ui/Icon';
 import { cn } from '../lib/utils';
 
-export type SchetsNaam = 'portaal' | 'offerte' | 'website' | 'werkoverzicht' | 'plek';
+export type SchetsNaam = 'portaal' | 'offerte' | 'website' | 'werkoverzicht' | 'plek' | 'schrijven';
 
 // The same pen, paper and hand-drawn lines as Werk's "Op de tekentafel".
 // These are possibilities to explore, not finished screens or customer results.
 const schetsen: Record<SchetsNaam, { lijnen: string[]; eindpunt: [number, number] }> = {
+  schrijven: {
+    lijnen: [
+      'M22 30 Q80 27 172 30 L171 87 L68 87 L48 103 L48 87 L22 86 Z',
+      'M38 46 L153 46 M38 58 L148 59 M38 71 L104 71',
+      'M80 99 L256 99 L255 147 L226 147 L225 162 L206 147 L80 147 Z',
+      'M96 115 L184 115 M96 130 L156 130',
+      'M203 122 L213 132 L236 110',
+    ],
+    eindpunt: [236, 110],
+  },
   portaal: {
     lijnen: [
       'M25 25 Q140 22 255 26 L254 154 Q140 158 26 153 Z',

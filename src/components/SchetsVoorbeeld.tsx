@@ -94,7 +94,26 @@ function Levering() {
   );
 }
 
-const voorbeelden = { werkoverzicht: Planning, offerte: Aanvraag, portaal: Factuur, website: Badkamer, plek: Levering };
+function Schrijven() {
+  const [direct, setDirect] = useState(false);
+  return (
+    <>
+      <p className={titel}>Kun je de offerte al sturen?</p>
+      <p>Je mist nog het aantal gasten. Wat zou jij terugmailen?</p>
+      <blockquote className="border-l-2 border-amber-500 pl-3">
+        {direct
+          ? 'Hoi Eva, voor hoeveel mensen is de lunch? Dan kan ik de offerte afmaken.'
+          : 'Geachte mevrouw De Vries, om uw offerteaanvraag in behandeling te kunnen nemen, vernemen wij graag het definitieve aantal deelnemers.'}
+      </blockquote>
+      <button className={keuze} aria-pressed={direct} onClick={() => setDirect(!direct)}>
+        {direct ? 'Vergelijk met het eerste antwoord' : 'Schrijf het zoals ik het zeg'}
+      </button>
+      {direct && <p>De instructie voor de volgende keer? Spreek de klant aan bij de voornaam. Stel één vraag en leg kort uit waarom je het wilt weten.</p>}
+    </>
+  );
+}
+
+const voorbeelden = { schrijven: Schrijven, werkoverzicht: Planning, offerte: Aanvraag, portaal: Factuur, website: Badkamer, plek: Levering };
 
 export function SchetsVoorbeeld({ naam }: { naam: SchetsNaam }) {
   const Example = voorbeelden[naam];

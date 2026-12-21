@@ -98,10 +98,11 @@ export function Home() {
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Ik ontwerp en bouw websites en klantportalen. Ook automatiseer ik werk dat je nu nog met de hand doet.
+                Je klant heeft alles al gemaild. Waarom zou je het nog een keer overtypen?
               </Typography>
               <Typography variant="sublead" className="max-w-md text-pretty">
-                Ik ben Martijn. Met een proefversie laat ik je al vroeg zien hoe je idee uitpakt. Je probeert het zelf en samen bepalen we wat ik verder bouw.
+                Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef{' '}
+                <Link href="/aanpak#ai-training" className="underline decoration-amber-500 underline-offset-4">praktische AI-trainingen</Link> aan teams.
               </Typography>
             </div>
           </div>
@@ -124,8 +125,13 @@ export function Home() {
           <span ref={stop(STOP.knelt)} aria-hidden="true" className={marker} />
           Komt dit je bekend voor?
         </Typography>
-        <p className={cn(prose, 'mt-3 mb-8')}>Kies een situatie. Ik laat je zien wat ik zou maken.</p>
+        <p className={cn(prose, 'mt-3 mb-8')}>Kies een situatie en probeer het zelf.</p>
         <KnelpuntKiezer />
+        <div className="mt-10 sm:mt-14 max-w-2xl">
+          <Typography variant="h2" as="h3" className="text-balance">Waar begin je met AI?</Typography>
+          <p className={cn(prose, 'my-4')}>Pak de laatste mail erbij die je drie keer hebt herschreven. Wat klopte er steeds niet? Ik kijk met je mee of geef een praktische AI-training aan je team. We oefenen met taken die je morgen weer op je bord hebt.</p>
+          <NextLink href="/aanpak#ai-training">Zo ziet een AI-training eruit</NextLink>
+        </div>
         <OpenUitnodiging />
       </section>
 

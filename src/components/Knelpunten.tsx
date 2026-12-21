@@ -30,6 +30,13 @@ export const knelpunten: Knelpunt[] = [
     schets: 'offerte',
   },
   {
+    knelt: 'AI schrijft een keurige mail. Alleen zou ik het zelf nooit zo zeggen.',
+    label: 'AI-hulp of een training voor mijn team',
+    maken: 'Hoe zou je het aan de telefoon zeggen?',
+    aanpak: 'In een training vergelijken we jouw woorden met het antwoord van AI. Daarna maken we een korte schrijfinstructie die je bij je volgende mail weer kunt gebruiken.',
+    schets: 'schrijven',
+  },
+  {
     knelt: 'Klanten bellen me voor een kopie van een factuur. Die staat al in het portaal.',
     label: 'Facturen terugvinden',
     maken: 'Zet de laatste factuur op het eerste scherm.',
