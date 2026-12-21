@@ -96,7 +96,7 @@ export function Home() {
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Je monteur meldt zich ziek. Vier klanten rekenen op je. Wie kan waarheen?
+                Je klant heeft alles al gemaild. Waarom zou je het nog een keer overtypen?
               </Typography>
               <Typography variant="sublead" className="max-w-md text-pretty">
                 Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef praktische AI-trainingen aan teams.

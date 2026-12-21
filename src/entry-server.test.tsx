@@ -23,8 +23,8 @@ describe('prerendering', () => {
     expect(html).toContain('Spraakmemo');
     expect(html).toContain('Klant belt');
     expect(html).toContain('Ik ontwerp en bouw websites');
-    expect(html.indexOf('Je monteur meldt zich ziek')).toBeGreaterThan(0);
-    expect(html.indexOf('Je monteur meldt zich ziek')).toBeLessThan(html.indexOf('Ik ontwerp en bouw websites'));
+    expect(html.indexOf('Je klant heeft alles al gemaild')).toBeGreaterThan(0);
+    expect(html.indexOf('Je klant heeft alles al gemaild')).toBeLessThan(html.indexOf('Ik ontwerp en bouw websites'));
     expect(html).toContain('href="/aanpak#ai-training"');
     expect(render('/aanpak').html).toContain('id="ai-training"');
     expect(html).toContain('AI maakt, jij beslist.');
