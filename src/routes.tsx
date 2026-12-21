@@ -22,7 +22,7 @@ export interface PageRoute {
 }
 
 const siteDescription =
-  'Een duidelijkere website, een prettiger portaal of minder werk met de hand. Martijn maakt met AI een proefversie die je zelf kunt proberen.';
+  'Martijn bouwt websites en klantportalen, automatiseert terugkerend werk en geeft praktische AI-trainingen aan teams.';
 
 /**
  * Every page is a concrete path, so the build can prerender each one to its own HTML file.
@@ -41,7 +41,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       path: '/aanpak',
       title: 'Aanpak · Studio Kopwerk',
       description:
-        'Vooraf spreken we af wat ik maak, wat het kost en wanneer je het kunt proberen. Verder bouwen is een aparte keuze.',
+        'Van een eerste proefversie tot de oplevering. Ook voor persoonlijke AI-hulp en praktische trainingen voor je team.',
     },
     Page: Aanpak,
     // The proof that it works, once /werk exists
@@ -61,7 +61,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
     meta: {
       path: '/privacy',
       title: 'Privacy · Studio Kopwerk',
-      description: 'Wat Studio Kopwerk van je bewaart: zo weinig mogelijk. Geen cookies, geen tracking.',
+      description: 'Lees wat ik bewaar als je mij mailt, welke AI-diensten ik gebruik en hoe je je gegevens kunt laten aanpassen.',
     },
     Page: Privacy,
   };
@@ -74,7 +74,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       meta: {
         path: '/werk',
         title: 'Wat ik maakte · Studio Kopwerk',
-        description: 'Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.',
+        description: 'Bekijk het EMC voor XLABS, de opstelling van mijn voetbalteam en hoe ik mail en offertes bij elkaar houd.',
         noindex: shown.every((project) => project.draft),
       },
       Page: Werk,

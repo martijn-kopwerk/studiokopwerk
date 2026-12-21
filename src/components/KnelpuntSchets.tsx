@@ -1,13 +1,24 @@
 import { useState } from 'react';
+import { SchetsVoorbeeld } from './SchetsVoorbeeld';
 import { Tekentafel } from './werk/Tekentafel';
 import { Icon } from './ui/Icon';
 import { cn } from '../lib/utils';
 
-export type SchetsNaam = 'portaal' | 'offerte' | 'website' | 'werkoverzicht' | 'plek';
+export type SchetsNaam = 'portaal' | 'offerte' | 'website' | 'werkoverzicht' | 'plek' | 'schrijven';
 
 // The same pen, paper and hand-drawn lines as Werk's "Op de tekentafel".
 // These are possibilities to explore, not finished screens or customer results.
 const schetsen: Record<SchetsNaam, { lijnen: string[]; eindpunt: [number, number] }> = {
+  schrijven: {
+    lijnen: [
+      'M22 30 Q80 27 172 30 L171 87 L68 87 L48 103 L48 87 L22 86 Z',
+      'M38 46 L153 46 M38 58 L148 59 M38 71 L104 71',
+      'M80 99 L256 99 L255 147 L226 147 L225 162 L206 147 L80 147 Z',
+      'M96 115 L184 115 M96 130 L156 130',
+      'M203 122 L213 132 L236 110',
+    ],
+    eindpunt: [236, 110],
+  },
   portaal: {
     lijnen: [
       'M25 25 Q140 22 255 26 L254 154 Q140 158 26 153 Z',
@@ -69,15 +80,21 @@ const schetsen: Record<SchetsNaam, { lijnen: string[]; eindpunt: [number, number
 };
 
 export function KnelpuntSchets({ naam, className }: { naam: SchetsNaam; className?: string }) {
-  const [ronde, setRonde] = useState(0);
+  const [trying, setTrying] = useState(false);
   const schets = schetsen[naam];
   return (
-    <figure className={cn('w-full max-w-md rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-5 sm:p-6', className)}>
-      <Tekentafel key={ronde} strokes={schets.lijnen} eindpunt={schets.eindpunt} loop={false} className="w-full" />
-      <button type="button" onClick={() => setRonde(ronde + 1)} className="mt-3 inline-flex items-center gap-2 rounded-lg py-2 text-sm text-subtle dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
-        <Icon name="restart" className="size-4" />
-        Teken opnieuw
+    <figure className={cn('w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-4 sm:px-6', className)}>
+      <button type="button" aria-expanded={trying} onClick={() => setTrying(!trying)}
+        className="group block w-full text-sm font-medium text-left">
+        <span className="flex items-center justify-between gap-2 min-h-11">
+          {trying ? 'Terug naar de schets' : 'Probeer het uit'}
+          <span className="grid place-items-center size-8 rounded-lg bg-amber-400 group-hover:bg-amber-300 text-slate-950">
+            <Icon name={trying ? 'restart' : 'arrow-right'} />
+          </span>
+        </span>
+        {!trying && <Tekentafel strokes={schets.lijnen} eindpunt={schets.eindpunt} duration={2800} className="w-full max-w-80 mx-auto" />}
       </button>
+      {trying && <div className="pt-3"><SchetsVoorbeeld naam={naam} /></div>}
     </figure>
   );
 }

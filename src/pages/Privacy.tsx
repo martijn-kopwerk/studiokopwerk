@@ -57,48 +57,26 @@ export function Privacy() {
       {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
       <div data-tekentafel-vertex aria-hidden="true" className="h-28 sm:h-12 shrink-0" />
 
-      <Part id="site" title="Geen cookies, geen tracking">
-        <p>
-          Ik tel geen bezoekers en toon geen advertenties. Er laadt niets van andere partijen: ook de lettertypen staan
-          op dezelfde server als de site.
-        </p>
-        <p>
-          Kies je een lichte of donkere weergave, dan onthoudt je browser die keuze. Die blijft op je eigen apparaat. Ik
-          zie hem niet.
-        </p>
+      <Part id="site" title="Als je rondkijkt">
+        <p>Ik gebruik geen volgcookies, tel geen bezoekers en toon geen advertenties. De voorbeelden werken in je browser. Verander je bijvoorbeeld het aantal mensen in de offerte, dan krijg ik die keuze niet te zien. Je hoeft nergens je naam of mailadres in te vullen.</p>
+        <p>Er laadt niets van andere partijen: ook de lettertypen staan op dezelfde server als de site.</p>
+        <p>Kies je voor een lichte of donkere weergave? Je browser onthoudt die keuze op je apparaat.</p>
       </Part>
 
-      <Part id="mail" title="Mail je mij, dan bewaar ik je mail">
-        <p>
-          Dan heb ik je naam, je mailadres en wat je schrijft. Dat gebruik ik om je te antwoorden en, als er een
-          opdracht uit voortkomt, om die opdracht te doen.
-        </p>
-        <p>
-          Komt er geen opdracht, dan verwijder ik je mail uiterlijk een jaar na ons laatste contact. Hoort hij bij een
-          opdracht, dan bewaar ik hem zeven jaar. Zo lang moet ik mijn administratie bewaren.
-        </p>
+      <Part id="mail" title="Als je me mailt">
+        <p>De mailknop opent je eigen mailprogramma. Pas als je de mail verstuurt, ontvang ik je naam, je mailadres en wat je schrijft. Ik gebruik die gegevens om je vraag te beantwoorden en een eventuele opdracht uit te voeren.</p>
+        <p>Komt er geen opdracht, dan verwijder ik je mail uiterlijk een jaar na ons laatste contact. Mail die bij een opdracht hoort, bewaar ik zeven jaar.</p>
       </Part>
 
-      <Part id="microsoft" title="Microsoft host de site en mijn mail">
-        <p>
-          Zoals bij elke website ziet de server wie een pagina opvraagt: je IP-adres, je browser en de pagina. Die server
-          is van Microsoft (Azure), net als mijn mail (Microsoft 365). Microsoft verwerkt dat alleen voor mij.
-        </p>
+      <Part id="microsoft" title="Waar je gegevens terechtkomen">
+        <p>De website draait op Microsoft Azure. Om de pagina te tonen ontvangt de server je IP-adres, informatie over je browser en de pagina die je opvraagt. Voor mijn mail gebruik ik Microsoft 365. Microsoft verwerkt die gegevens alleen voor mij.</p>
       </Part>
 
       <Part id="ai" title="De AI die ik gebruik, traint niet met je gegevens">
-        <p>
-          Bij een opdracht gebruik ik AI van Anthropic (Claude), Google (Gemini) en Microsoft. Zij verwerken je gegevens
-          alleen voor mij en trainen hun AI er niet mee.
-        </p>
-        <p>
-          Ook je mail handel ik af met hulp van die AI, in mijn eigen programma. Daarvoor gelden dezelfde afspraken. Lezen
-          doe ik zelf.
-        </p>
-        <p>
-          Een proefversie maak ik met verzonnen gegevens. Met echte gegevens werk ik pas als jij dat wilt.
-        </p>
-        <p>Ik verkoop je gegevens niet en deel ze alleen met de diensten op deze pagina.</p>
+        <p>Ik gebruik ChatGPT van OpenAI, Gemini van Google, Claude van Anthropic en AI van Microsoft. Ze helpen me bijvoorbeeld bij het uitwerken van een ontwerp of het schrijven van een eerste antwoord op een mail.</p>
+        <p>Geen van deze diensten traint zijn AI met je gegevens. Ze verwerken je gegevens alleen voor mij.</p>
+        <p>Gebruik ik AI om je mail te beantwoorden, dan verwerkt de aanbieder de inhoud van je bericht, onder dezelfde afspraken. Ik lees je mail zelf en controleer het antwoord voordat ik het verstuur.</p>
+        <p>Voor een proefversie gebruik ik verzonnen gegevens. Stuur me een voorbeeld zonder namen of andere herkenbare gegevens van je klanten. Ik verkoop je gegevens niet en deel ze alleen met de diensten op deze pagina.</p>
       </Part>
 
       <Part id="rechten" title="Inzien, aanpassen of verwijderen">
@@ -111,7 +89,7 @@ export function Privacy() {
           <a href="https://autoriteitpersoonsgegevens.nl">Autoriteit Persoonsgegevens</a>.
         </p>
         <p className="text-sm text-subtle dark:text-slate-400">
-          Studio Kopwerk, Oosterweg 24, 9751 PH Haren Gn. Bijgewerkt op 3 november 2026.
+          Studio Kopwerk, Oosterweg 24, 9751 PH Haren Gn. Bijgewerkt op 21 december 2026.
         </p>
       </Part>
     </main>

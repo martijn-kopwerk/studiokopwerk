@@ -1,3 +1,8 @@
+import { OpenUitnodiging } from '../components/OpenUitnodiging';
+import { Link } from 'wouter';
+import { Icon } from '../components/ui/Icon';
+import { Proefversie } from '../components/Proefversie';
+import { projects } from '../lib/projects';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Typography } from '../components/ui/Typography';
 import { NextLink } from '../components/ui/NextLink';
@@ -20,7 +25,8 @@ const markerRight = 'lg:left-[calc(-50cqw-4.5rem)]';
 
 // When the dot has landed on the K's vertex (animate-dot-land: 1.9s delay, 0.8s), it flies on to the full stop.
 const LANDED_MS = 2700;
-const STOP = { knelt: 0, martijn: 1, werkwijze: 2 } as const;
+const emc = projects.find(project => project.slug === 'emc');
+const STOP = { knelt: 0, xlabs: 1, martijn: 2, werkwijze: 3 } as const;
 
 /**
  * Begin is the front door and a short walk: the promise, the visitor's work, who you talk to
@@ -58,20 +64,19 @@ export function Home() {
 
   return (
     <main id="inhoud" className="relative z-10 w-full max-w-7xl mx-auto pl-14 pr-6 sm:px-10 flex-1 pb-8">
-      {/* The visitor's question leads. Projects have their own page and are never selected here automatically. */}
       <section
         aria-labelledby="hero-title"
-        className="sm:pl-14 pt-8 sm:pt-16 lg:pt-20 pb-12 sm:pb-20"
+        className="sm:pl-14 pt-5 sm:pt-12 lg:pt-16 pb-6 sm:pb-14 grid lg:grid-cols-2 items-center gap-8 lg:gap-14"
       >
-        <div className="flex flex-col items-start text-left">
-          <div className="w-full max-w-4xl flex flex-col items-start gap-5 sm:gap-6 motion-safe:animate-rise [--rise-from:12px]">
+        <div className="flex flex-col min-w-0 items-start text-left">
+          <div className="w-full max-w-4xl flex flex-col items-start gap-4 sm:gap-6 motion-safe:animate-rise [--rise-from:12px]">
             <Typography variant="eyebrow" as="p">
               Studio Kopwerk
             </Typography>
             <h1
               id="hero-title"
               tabIndex={-1}
-              className="font-display font-normal text-5xl sm:text-7xl xl:text-8xl tracking-display leading-[1.05] text-slate-900 dark:text-white text-balance outline-none"
+              className="font-display font-normal text-5xl sm:text-7xl lg:text-[clamp(4.5rem,7vw,6rem)] tracking-display leading-[1.05] text-slate-900 dark:text-white text-balance outline-none"
             >
               Zien wat wérkt
               {/* The full stop is the amber dot. It stays in the text (selectable, read aloud) and is drawn by the dot. */}
@@ -87,16 +92,17 @@ export function Home() {
                 />
               </span>
             </h1>
-            {/* What you can ask for: the solution as a proefversie you try yourself, made with AI. */}
+            {/* Lead with the finished product and explain why people try it along the way. */}
             <div className="flex flex-col items-start gap-3 sm:gap-4">
               <Typography
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Een duidelijkere website, een prettiger portaal of minder werk met de hand. Ik maak met AI een proefversie die je zelf kunt proberen.
+                Je klant heeft alles al gemaild. Waarom zou je het nog een keer overtypen?
               </Typography>
-              <Typography variant="sublead" className="max-w-2xl text-pretty">
-                Voor ondernemers die goed zijn in hun vak en het digitale eromheen eenvoudiger willen maken. Je hoeft zelf niets van techniek te weten.
+              <Typography variant="sublead" className="max-w-md text-pretty">
+                Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef{' '}
+                <Link href="/aanpak#ai-training" className="underline decoration-amber-500 underline-offset-4">praktische AI-trainingen</Link> aan teams.
               </Typography>
             </div>
           </div>
@@ -104,46 +110,71 @@ export function Home() {
           {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
           <div data-tekentafel-vertex aria-hidden="true" className="self-stretch h-8 sm:h-10 shrink-0" />
 
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <ContactButton />
-            <NextLink href="/aanpak">Bekijk wat je krijgt</NextLink>
+            <a href="#knelt" className="hidden sm:inline-flex items-center gap-2 min-h-11 text-sm font-medium text-slate-800 dark:text-slate-200 hover:underline underline-offset-4">
+              Meer voorbeelden ↓
+            </a>
           </div>
         </div>
+        <Proefversie />
       </section>
 
-      {/* Recognition and an explorable possibility first; then the maker and how to begin. */}
-      <Block
-        id="knelt"
-        title="Wat wil je eenvoudiger maken?"
-        media={<KnelpuntKiezer />}
-        mediaSide="right"
-        mediaFirst={false}
-        align="start"
-        zoneRef={zone(STOP.knelt)}
-        markerRef={stop(STOP.knelt)}
-      >
-        <p>
-          Waar gaat tijd verloren of lopen mensen vast? Ik kijk hoe je werkt en bedenk wat eenvoudiger kan. Met AI maak ik een proefversie waarmee je kunt ervaren of die aanpak helpt.
-        </p>
-      </Block>
+      <section ref={zone(STOP.knelt)} aria-labelledby="knelt" className="sm:ml-14 py-10 sm:py-16 kopwerk-reveal">
+        <Typography variant="h2" as="h2" id="knelt" className="relative text-balance scroll-mt-24">
+          <span ref={stop(STOP.knelt)} aria-hidden="true" className={marker} />
+          Komt dit je bekend voor?
+        </Typography>
+        <p className={cn(prose, 'mt-3 mb-8')}>Kies een situatie en probeer het zelf.</p>
+        <KnelpuntKiezer />
+        <div className="mt-10 sm:mt-14 max-w-2xl">
+          <Typography variant="h2" as="h3" className="text-balance">Waar begin je met AI?</Typography>
+          <p className={cn(prose, 'my-4')}>Pak de laatste mail erbij die je drie keer hebt herschreven. Wat klopte er steeds niet? Ik kijk met je mee of geef een praktische AI-training aan je team. We oefenen met taken die je morgen weer op je bord hebt.</p>
+          <NextLink href="/aanpak#ai-training">Zo ziet een AI-training eruit</NextLink>
+        </div>
+        <OpenUitnodiging />
+      </section>
+
+      {emc && (
+        <Block
+          id="xlabs"
+          title="Wat zegt een score van 69?"
+          media={emc.media?.kind === 'beeld' && (
+            <Link href="/werk#emc" aria-label="Naar de XLABS-film op Werk" className="group flex flex-col items-start gap-3">
+              <img src={emc.media.image} alt={emc.media.alt} loading="lazy" decoding="async" className="aspect-[4/3] object-cover w-full rounded-2xl" />
+              {/* Below the screenshot, so it doesn't cover the dashboard */}
+              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-4 py-3 text-sm font-medium group-hover:bg-slate-800 dark:group-hover:bg-amber-200">
+                <Icon name="play" className="text-amber-400 dark:text-amber-600" /> Bekijk de film op Werk
+              </span>
+            </Link>
+          )}
+          mediaSide="right"
+          mediaFirst={false}
+          zoneRef={zone(STOP.xlabs)}
+          markerRef={stop(STOP.xlabs)}
+        >
+          <p>Stel, je medewerkers geven hun digitale werkplek 69 van de 100 punten. Komt dat door trage laptops? Of duurt het te lang voordat iemand van de helpdesk opneemt?</p>
+          <p>Voor XLABS ontwierp en bouwde ik de nieuwe versie van het EMC. Een leidinggevende kan nu doorklikken en zien waar het team tegenaan loopt. In december leverde ik het portaal op.</p>
+          <NextLink className="self-start" href="/werk#emc">Bekijk het werk voor XLABS</NextLink>
+        </Block>
+      )}
 
       <Block
         id="martijn"
-        title="Je spreekt altijd met mij"
-        media={<Portret className="w-48 sm:w-64 lg:w-80 lg:self-center" />}
+        title="Het begon met een rapportage."
+        media={<Portret className="w-56 sm:w-72 lg:w-88 lg:self-center" />}
         zoneRef={zone(STOP.martijn)}
         markerRef={stop(STOP.martijn)}
       >
-        <p>
-          Ik ben Martijn. Al ruim vijftien jaar werk ik aan digitale dienstverlening bij grote bedrijven, als adviseur en productmanager. Ik kijk eerst hoe mensen werken en maak dan een proefversie die je zelf kunt proberen.
-        </p>
-        <p>Je mail komt bij mij binnen. Ik lees hem zelf.</p>
-        <NextLink className="self-start" href="/over">Lees wie ik ben</NextLink>
+        <p>Een collega van me maakte elke week dezelfde rapportages. Toen ik de computer dat werk liet doen, hield hij ineens een hele dag over.</p>
+        <p>Ik ben Martijn. Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Inmiddels werk ik ruim vijftien jaar aan digitale dienstverlening.</p>
+        <p>Het liefst schuif ik even bij je aan. Zodra je zegt ‘dan zet ik dit nog even in Excel’ word ik nieuwsgierig.</p>
+        <NextLink className="self-start" href="/over">Meer over mij</NextLink>
       </Block>
 
       <Block
         id="werkwijze"
-        title="AI maakt, jij beslist"
+        title="Van idee tot oplevering."
         display
         media={<Rondgang className="mx-auto lg:mx-0 lg:ml-auto" />}
         mediaSide="right"
@@ -151,12 +182,10 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>
-          We kiezen samen één ding dat je wilt verbeteren. Vooraf spreken we af wat ik maak, wat het kost en wanneer je het kunt proberen.
-        </p>
-        <p>Jij probeert de proefversie. We kijken samen wat werkt en wat anders moet. Daarna beslis je of je verder wilt.</p>
-        <p>AI helpt bij het maken. Ik bewaak de kwaliteit.</p>
-        <NextLink className="self-start" href="/aanpak">Lees hoe we werken</NextLink>
+        <p>Stel, je klant mailt dat er drie mensen extra komen lunchen. Moet je dan de hele offerte opnieuw maken?</p>
+        <p>In de proefversie verander je het aantal en rekent de offerte mee. Dan zeg je ineens dat er vanaf twintig lunches een tweede bezorger mee moet. Precies daarom laat ik je zo vroeg meekijken.</p>
+        <p>Ik bouw die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches. Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
+        <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
 
     </main>

@@ -18,14 +18,14 @@ const SKETCH = [
   'M200 128 L208 136 L226 116',
 ];
 
-const DRAW = 7000;
 const REST = 2200;
 const FADE = 600;
 
-export function Tekentafel({ className, strokes = SKETCH, loop = false, eindpunt = [226, 116] }: {
+export function Tekentafel({ className, strokes = SKETCH, loop = false, duration = 7000, eindpunt = [226, 116] }: {
   className?: string;
   strokes?: readonly string[];
   loop?: boolean;
+  duration?: number;
   eindpunt?: readonly [number, number];
 }) {
   const rasterId = useId();
@@ -43,13 +43,14 @@ export function Tekentafel({ className, strokes = SKETCH, loop = false, eindpunt
     const lengths = paths.map((path) => path.getTotalLength());
     const total = lengths.reduce((sum, length) => sum + length, 0);
     let frame = 0;
-    let start = performance.now();
+    let start: number | null = null;
     let offset = 0;
 
     const paint = (now: number) => {
+      if (start === null) return;
       const elapsed = now - start;
-      const t = loop ? elapsed % (DRAW + REST + FADE) : Math.min(elapsed, DRAW);
-      const drawn = Math.min(t / DRAW, 1);
+      const t = loop ? elapsed % (duration + REST + FADE) : Math.min(elapsed, duration);
+      const drawn = Math.min(t / duration, 1);
       const eased = drawn < 1 ? drawn - Math.sin(drawn * Math.PI * 2 * 9) / (Math.PI * 2 * 9 * 1.6) : 1;
       let left = eased * total;
       paths.forEach((path, i) => {
@@ -63,8 +64,8 @@ export function Tekentafel({ className, strokes = SKETCH, loop = false, eindpunt
         }
         left -= length;
       });
-      el.style.opacity = t > DRAW + REST ? `${1 - (t - DRAW - REST) / FADE}` : '1';
-      if (loop || elapsed < DRAW) frame = requestAnimationFrame(paint);
+      el.style.opacity = t > duration + REST ? `${1 - (t - duration - REST) / FADE}` : '1';
+      if (loop || elapsed < duration) frame = requestAnimationFrame(paint);
     };
 
     const watch = new IntersectionObserver(([entry]) => {
@@ -72,8 +73,9 @@ export function Tekentafel({ className, strokes = SKETCH, loop = false, eindpunt
       if (entry.isIntersecting) {
         start = performance.now() - offset;
         frame = requestAnimationFrame(paint);
-      } else {
-        offset = loop ? (performance.now() - start) % (DRAW + REST + FADE) : Math.min(performance.now() - start, DRAW);
+      } else if (start !== null) {
+        offset = loop ? (performance.now() - start) % (duration + REST + FADE) : Math.min(performance.now() - start, duration);
+        start = null;
       }
     });
     watch.observe(el);
@@ -81,7 +83,7 @@ export function Tekentafel({ className, strokes = SKETCH, loop = false, eindpunt
       watch.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [strokes, loop]);
+  }, [strokes, loop, duration]);
 
   return (
     <svg ref={svg} viewBox="0 0 280 180" aria-hidden="true" className={className}>

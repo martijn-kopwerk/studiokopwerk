@@ -203,7 +203,7 @@ export function ProjectFilm({ project, open, onOpenChange }: ProjectFilmProps) {
                   transition={{ duration: 0.9, ease: EASE }}
                 >
                   <p className="max-w-2xl font-display font-normal text-2xl sm:text-4xl md:text-5xl leading-tight tracking-wide-sm text-white text-balance">
-                    AI doet het maakwerk, jij beslist wat blijft.
+                    Wat zou jij willen laten maken?
                   </p>
                   <div className="flex flex-col sm:flex-row items-center gap-6">
                     <CapsuleButton onClick={challenge} onPointerEnter={preloadContact} onFocus={preloadContact} className="w-auto">

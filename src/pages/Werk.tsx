@@ -38,6 +38,24 @@ export function Werk() {
     return () => query.removeEventListener('change', update);
   }, []);
 
+  // A project link should keep working if newer projects move it down the list.
+  useEffect(() => {
+    const index = projects.findIndex(project => project.slug === window.location.hash.slice(1));
+    if (index < 0) return;
+    setActive(index);
+    const frame = requestAnimationFrame(() => {
+      const desktop = window.matchMedia(WIDE).matches;
+      const target = desktop
+        ? (tabs.current[index] ?? singleMarker.current?.closest('article'))
+        : cards.current[index];
+      if (!target) return;
+      target.scrollIntoView({ block: 'start' });
+      const focus = target instanceof HTMLButtonElement ? target : target.querySelector('h2');
+      focus?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // Phones have no hover: the card passing through the middle of the screen is the active one.
   useEffect(() => {
     if (wide) return;
@@ -77,7 +95,7 @@ export function Werk() {
           </h1>
         </div>
         <Typography variant="body" className="max-w-md tracking-wide-sm text-pretty">
-          Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.
+          Voor XLABS leverde ik een nieuw portaal op. Voor mijn voetbalclub test ik een manier om de opstelling te maken. En voor mijn eigen bedrijf bracht ik mail, klanten en offertes bij elkaar.
         </Typography>
       </div>
 
@@ -214,7 +232,7 @@ export function Werk() {
                 </span>
               )}
               <div className="flex flex-col gap-2 min-w-0">
-                <h2 className="font-display font-medium text-xl sm:text-2xl leading-snug text-balance text-slate-900 dark:text-white">
+                <h2 tabIndex={-1} className="font-display font-medium text-xl sm:text-2xl leading-snug text-balance text-slate-900 dark:text-white">
                   {project.title}
                 </h2>
                 <ProjectMeta project={project} />
@@ -241,7 +259,7 @@ export function Werk() {
             Op de tekentafel
           </h2>
           <p className="text-base leading-relaxed tracking-wide-sm text-slate-700 dark:text-slate-300 text-pretty">
-            Ik heb ruimte voor een nieuwe opdracht. Loopt er bij jou iets steeds vast? Dan kijk ik graag mee.
+            Ik heb ruimte voor een nieuwe opdracht. Wat zou jij graag laten maken?
           </p>
         </div>
       </section>
