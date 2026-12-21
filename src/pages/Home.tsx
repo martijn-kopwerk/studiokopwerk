@@ -1,6 +1,4 @@
 import { OpenUitnodiging } from '../components/OpenUitnodiging';
-import { Link } from 'wouter';
-import { Icon } from '../components/ui/Icon';
 import { Proefversie } from '../components/Proefversie';
 import { projects } from '../lib/projects';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -101,8 +99,7 @@ export function Home() {
                 Je klant heeft alles al gemaild. Waarom zou je het nog een keer overtypen?
               </Typography>
               <Typography variant="sublead" className="max-w-md text-pretty">
-                Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef{' '}
-                <Link href="/aanpak#ai-training" className="underline decoration-amber-500 underline-offset-4">praktische AI-trainingen</Link> aan teams.
+                Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef praktische AI-trainingen aan teams.
               </Typography>
             </div>
           </div>
@@ -110,12 +107,7 @@ export function Home() {
           {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
           <div data-tekentafel-vertex aria-hidden="true" className="self-stretch h-8 sm:h-10 shrink-0" />
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <ContactButton />
-            <a href="#knelt" className="hidden sm:inline-flex items-center gap-2 min-h-11 text-sm font-medium text-slate-800 dark:text-slate-200 hover:underline underline-offset-4">
-              Meer voorbeelden ↓
-            </a>
-          </div>
+          <ContactButton />
         </div>
         <Proefversie />
       </section>
@@ -128,7 +120,7 @@ export function Home() {
         <p className={cn(prose, 'mt-3 mb-8')}>Kies een situatie en probeer het zelf.</p>
         <KnelpuntKiezer />
         <div className="mt-10 sm:mt-14 max-w-2xl">
-          <Typography variant="h2" as="h3" className="text-balance">Waar begin je met AI?</Typography>
+          <Typography variant="h2" as="h3" className="text-balance">AI leer je met je eigen werk</Typography>
           <p className={cn(prose, 'my-4')}>Pak de laatste mail erbij die je drie keer hebt herschreven. Wat klopte er steeds niet? Ik kijk met je mee of geef een praktische AI-training aan je team. We oefenen met taken die je morgen weer op je bord hebt.</p>
           <NextLink href="/aanpak#ai-training">Zo ziet een AI-training eruit</NextLink>
         </div>
@@ -138,15 +130,10 @@ export function Home() {
       {emc && (
         <Block
           id="xlabs"
-          title="Wat zegt een score van 69?"
+          title="Een score zegt pas iets als je kunt doorklikken"
           media={emc.media?.kind === 'beeld' && (
-            <Link href="/werk#emc" aria-label="Naar de XLABS-film op Werk" className="group flex flex-col items-start gap-3">
-              <img src={emc.media.image} alt={emc.media.alt} loading="lazy" decoding="async" className="aspect-[4/3] object-cover w-full rounded-2xl" />
-              {/* Below the screenshot, so it doesn't cover the dashboard */}
-              <span className="inline-flex items-center gap-2 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 px-4 py-3 text-sm font-medium group-hover:bg-slate-800 dark:group-hover:bg-amber-200">
-                <Icon name="play" className="text-amber-400 dark:text-amber-600" /> Bekijk de film op Werk
-              </span>
-            </Link>
+            // One way on per block: the link below the text. The film plays on Werk.
+            <img src={emc.media.image} alt={emc.media.alt} loading="lazy" decoding="async" className="aspect-[4/3] object-cover w-full rounded-2xl" />
           )}
           mediaSide="right"
           mediaFirst={false}

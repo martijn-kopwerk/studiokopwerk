@@ -65,7 +65,7 @@ function Uitwerking({ item }: { item: Knelpunt }) {
       <h3 className="font-display font-medium text-2xl sm:text-3xl tracking-heading leading-tight text-balance">{item.maken}</h3>
       <p className="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">{item.aanpak}</p>
       <KnelpuntSchets naam={item.schets} />
-      <a href={mailtoHref(item.label)} className="inline-flex items-center gap-2 min-h-11 text-sm font-medium underline underline-offset-4 decoration-amber-500 hover:decoration-2">
+      <a href={mailtoHref(item.label)} className="inline-flex items-center gap-2 min-h-11 text-sm font-medium underline underline-offset-4 decoration-slate-400 hover:decoration-2">
         Mail me hierover <Icon name="arrow-up-right" />
       </a>
     </div>
