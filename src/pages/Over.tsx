@@ -53,13 +53,13 @@ export function Over() {
             Martijn
           </h1>
           <Typography variant="lead" className="max-w-xl text-xl sm:text-2xl md:text-2xl lg:text-2xl text-pretty">
-            Ik help je uitzoeken hoe je website, portaal of dagelijkse werk eenvoudiger kan, met een proefversie die je zelf kunt proberen.
+            Als iemand voor de derde keer belt om te vragen waar de factuur staat, wil ik graag zien wat diegene op het scherm ziet.
           </Typography>
         </div>
         <div className="flex flex-col gap-4">
           <Portret className="max-w-xs sm:max-w-sm lg:max-w-none" priority />
           <p className="max-w-sm text-sm leading-relaxed tracking-wide-sm text-subtle dark:text-slate-400 text-pretty">
-            Ik woon in Haren, net onder Groningen. Langskomen kan in heel Nederland.
+            Ik woon in Haren, net onder Groningen. Ik kom in heel Nederland bij ondernemers langs.
           </p>
           <a
             href="https://www.linkedin.com/in/martijnfieten/"
@@ -79,22 +79,22 @@ export function Over() {
           Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Daar leerde ik kijken hoe mensen leren en werken. Dat doe ik nog steeds, voordat ik iets maak.
         </p>
         <p>
-          Al ruim vijftien jaar werk ik aan digitale dienstverlening: van rapportages en werkprocessen tot portalen voor medewerkers. Als adviseur en productmanager zoek ik uit wat mensen nodig hebben en zorg ik dat schermen en werkstappen daarop aansluiten.
+          Al ruim vijftien jaar werk ik aan digitale dienstverlening, als adviseur en productmanager. Als ik even meekijk, zie ik bijvoorbeeld waar iemand een scherm verlaat om iets in een eigen lijstje op te zoeken. Waarom staat dat daar?
         </p>
       </Row>
 
-      <Row id="ervaring" title="Je merkt pas wat helpt als je het probeert">
+      <Row id="ervaring" title="Wat ik zelf steeds opnieuw deed">
         <p>
-          Aan het begin van mijn loopbaan zag ik een collega elke week dezelfde rapportages maken. Ik liet de computer het werk doen. Dat scheelde een dag per week.
+          Voor mijn eigen bedrijf had ik de mail in het ene programma staan en de offerte in het andere. Wilde ik even terugzoeken wat ik met iemand had afgesproken, dan was ik alweer aan het wisselen.
         </p>
         <p>
-          Met Studio Kopwerk breng ik die manier van kijken naar ondernemers. We kiezen één ding dat je tijd of ergernis kost en ik maak met AI een proefversie van de oplossing. Jij probeert of het duidelijker wordt en of het je werk gemakkelijker maakt.
+          Daarom maakte ik Operatie Kopwerk. Nu staan mijn klanten, mail, offertes en facturen bij elkaar. AI helpt me met een eerste versie van een antwoord. Ik lees het na en pas het aan.
         </p>
       </Row>
 
-      <Row id="verwachten" title="Wie met mij werkt, krijgt mijn aandacht">
+      <Row id="verwachten" title="Je hebt direct contact met mij">
         <p>
-          Het eerste gesprek kan online of bij jou op de zaak, waar je ook onderneemt in Nederland. We praten over je werk. Je hoeft niets van techniek te weten of al een oplossing te hebben.
+          Je hoeft nog geen plan te hebben. Vertel me gewoon wat je gisteren aan het doen was toen je dacht dat het toch makkelijker moest kunnen.
         </p>
         <p>Ik neem weinig opdrachten tegelijk aan. Je mail komt bij mij binnen en ik lees hem zelf.</p>
       </Row>

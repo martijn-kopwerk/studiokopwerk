@@ -61,7 +61,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
     meta: {
       path: '/privacy',
       title: 'Privacy · Studio Kopwerk',
-      description: 'Wat Studio Kopwerk van je bewaart: zo weinig mogelijk. Geen cookies, geen tracking.',
+      description: 'Lees wat ik bewaar als je mij mailt, welke AI-diensten ik gebruik en hoe je je gegevens kunt laten aanpassen.',
     },
     Page: Privacy,
   };
@@ -74,7 +74,7 @@ export function buildRoutes(shown: Project[]): PageRoute[] {
       meta: {
         path: '/werk',
         title: 'Wat ik maakte · Studio Kopwerk',
-        description: 'Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.',
+        description: 'Bekijk het EMC voor XLABS, de opstelling van mijn voetbalteam en hoe ik mail en offertes bij elkaar houd.',
         noindex: shown.every((project) => project.draft),
       },
       Page: Werk,

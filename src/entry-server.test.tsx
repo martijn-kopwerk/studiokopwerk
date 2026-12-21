@@ -120,6 +120,12 @@ describe('privacy', () => {
   it('says what we keep, linked from the footer of every page', () => {
     const { html, head } = render('/privacy');
     expect(html).toMatch(/<h1[^>]*tabindex="-1"[^>]*>Wat ik bewaar<\/h1>/i);
+    for (const service of ['ChatGPT van OpenAI', 'Gemini van Google', 'Claude van Anthropic', 'AI van Microsoft']) {
+      expect(html).toContain(service);
+    }
+    for (const path of ['/privacy', '/aanpak']) {
+      expect(render(path).html).not.toMatch(/traint (er )?niet mee|traint niet met je gegevens/);
+    }
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/privacy" />');
     expect(render('/').html).toMatch(/<a[^>]*href="\/privacy"/);
   });

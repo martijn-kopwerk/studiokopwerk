@@ -15,14 +15,14 @@ const STOP = { verloop: 0, vragen: 1, werkwijze: 2 } as const;
 
 // How an opdracht goes, in the order it happens.
 const stappen: [string, ReactNode][] = [
-  ['Een gesprek zoals het jou uitkomt', 'Vrijblijvend, online of bij jou op de zaak, waar je ook onderneemt in Nederland. We praten over je werk.'],
+  ['Laat eens zien hoe je het nu doet', 'Het eerste gesprek is vrijblijvend. Online of bij jou op de zaak. Laat me bijvoorbeeld zien hoe je van een mail een offerte maakt. Laat de gegevens van je klant daarbij weg.'],
   [
-    'Samen kiezen waar het knelt',
-    'We kiezen één ding dat je wilt verbeteren. We spreken vooraf af wat ik maak en wat het kost. In de offerte staat ook wanneer je het kunt proberen en wat je krijgt bij de overdracht.',
+    'We kiezen één stap',
+    'Stel dat je vooral tijd verliest met het overtypen van aantallen en prijzen. Dan beginnen we daar. We spreken vooraf af wat ik maak en wat het kost. In de offerte staat ook wanneer je het kunt proberen en wat je krijgt bij de overdracht.',
   ],
   [
     'Zelf proberen en samen bijstellen',
-    'Ik maak met AI de proefversie, met verzonnen gegevens. Jij probeert hem en vertelt wat beter kan. Samen stellen we bij binnen de afspraken van de offerte.',
+    'Na je akkoord maak ik met AI een proefversie. Je past bijvoorbeeld het aantal personen aan. Klopt de prijs dan nog? We stellen bij wat nodig is binnen de afspraken van de offerte.',
   ],
   [
     'Jij kiest of je verder wilt',
@@ -34,17 +34,16 @@ const stappen: [string, ReactNode][] = [
 const vragen: [string, ReactNode][] = [
   [
     'Wat kan ik proberen?',
-    'Een werkende proefversie van de oplossing, bijvoorbeeld de weg van een aanvraag naar een offerte of een paar schermen van je nieuwe portaal. Je klikt erdoorheen, probeert het met je eigen werk in gedachten en laat het aan je team zien. Er staan nog verzonnen gegevens in. Zo weet je wat werkt, voordat je meer laat maken.',
+    'Dat hangt af van je vraag. Bij een klantportaal kun je bijvoorbeeld iemand uit je team vragen om de factuur van vorige maand op te zoeken. Kijk eens waar diegene als eerste klikt.',
   ],
   [
     'Moet ik verstand hebben van AI?',
-    'Nee. We praten over jouw werk. Ik maak de proefversie en jij probeert of je werk er duidelijker of gemakkelijker van wordt.',
+    'Nee. Jij weet wat er in een goede offerte hoort. Ik zorg dat je kunt uitproberen hoe je die makkelijker maakt.',
   ],
   [
     'Wat gebeurt er met mijn gegevens?',
     <>
-      Een proefversie maken we met verzonnen gegevens. Met echte gegevens werken we pas als jij dat wilt. De AI die we
-      gebruiken, traint er niet mee. Meer daarover lees je bij{' '}
+      Voor de proefversie gebruik ik verzonnen gegevens. Wil je later met echte klantgegevens werken? Dan bespreken we eerst wat daarvoor nodig is. Hoe ik met je mail en met AI omga, lees je bij{' '}
       <Link href="/privacy" className="underline underline-offset-4">
         privacy
       </Link>
@@ -61,7 +60,7 @@ const vragen: [string, ReactNode][] = [
   ],
   [
     'En als ik het echt wil gebruiken?',
-    'Een proefversie is bedoeld om te proberen. Voor dagelijks gebruik is verder werk nodig, bijvoorbeeld voor je eigen gegevens of toegang voor klanten en medewerkers. Als je verder wilt, spreken we apart af wie dat doet, wat het kost en wie het daarna bijhoudt. Je kunt ook kiezen voor een eigen ontwikkelaar; de overdracht stemmen we daarop af.',
+    'Voor dagelijks gebruik moet je bijvoorbeeld veilig kunnen inloggen en je eigen gegevens kunnen gebruiken. We spreken apart af wie dat bouwt, wat het kost en wie het onderhoud doet. Je kunt ook met je eigen ontwikkelaar verder.',
   ],
 ];
 
@@ -118,7 +117,7 @@ export function Aanpak() {
           Zo werken we samen
         </h1>
         <Typography variant="lead" className="max-w-xl text-xl sm:text-2xl md:text-2xl lg:text-2xl text-pretty">
-          Eerst proberen, dan beslissen. Je test zelf een werkende proefversie en ziet wat die je oplevert.
+          Stel dat je elke avond nog offertes zit te maken. Dan kijk ik graag eens mee. Wat kost je nou de meeste tijd?
         </Typography>
       </div>
 
@@ -171,12 +170,12 @@ export function Aanpak() {
         id="werkwijze"
         number="03"
         label="Hoe we werken"
-        title="AI maakt, jij beslist"
+        title="Wat doe ik met AI?"
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
         <p>
-          Ik beoordeel wat AI maakt. Met mijn kennis en ervaring bewaak ik de kwaliteit en controleer ik of het werk past bij wat we hebben afgesproken.
+          Ik gebruik AI om ideeën snel uit te werken. Ik ontwerp de schermen en controleer of ze doen wat we hebben afgesproken. Jij merkt bij het proberen of het ook prettig werkt.
         </p>
         {/* The werkwijze as the design system's Loop: three steps that go round, amber where you decide */}
         <Rondgang className="my-4" />
@@ -184,9 +183,9 @@ export function Aanpak() {
         <p>
           {projects.length > 0 ? (
             <>
-              Zo gaat elke opdracht. Ook deze site is zo gemaakt, net als{' '}
+              Benieuwd hoe dat uitpakt? Bekijk{' '}
               <Link href="/werk" className="underline underline-offset-4">
-                de opdrachten op Werk
+                wat ik heb gemaakt
               </Link>
               .
             </>

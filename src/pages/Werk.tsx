@@ -95,7 +95,7 @@ export function Werk() {
           </h1>
         </div>
         <Typography variant="body" className="max-w-md tracking-wide-sm text-pretty">
-          Een opdracht voor XLABS. Daarnaast maakte ik Onze Elf voor mijn voetbalclub en Operatie Kopwerk voor mijn eigen bedrijf.
+          Hoe weet je waar je team tegenaan loopt? Wie zet je in de spits als er iemand afbelt? En wat had je ook alweer met die klant afgesproken?
         </Typography>
       </div>
 
@@ -259,7 +259,7 @@ export function Werk() {
             Op de tekentafel
           </h2>
           <p className="text-base leading-relaxed tracking-wide-sm text-slate-700 dark:text-slate-300 text-pretty">
-            Ik heb ruimte voor een nieuwe opdracht. Loopt er bij jou iets steeds vast? Dan kijk ik graag mee.
+            Ik heb ruimte voor een nieuwe opdracht. Wat zou jij graag eens willen uitproberen?
           </p>
         </div>
       </section>

@@ -13,7 +13,7 @@ export function NotFound() {
           Hier is niets
         </h1>
         <Typography variant="lead">
-          Deze pagina bestaat niet (meer).
+          Misschien is de link verouderd. Je kunt terug naar het begin of kijken hoe ik werk.
         </Typography>
         {/* The gap where the background's K has its vertex on phones (read by AbstractBackground) */}
         <div data-tekentafel-vertex aria-hidden="true" className="h-12 sm:h-0 shrink-0" />
