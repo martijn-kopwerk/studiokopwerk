@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '../lib/utils';
 
 // Try, refine and deliver. They go round, not in order.
-export const stappen = ['Ik maak een eerste versie', 'Samen kijken we wat werkt', 'Jij beslist wat blijft'];
+export const stappen = ['Ik maak een proefversie', 'Samen kijken we wat werkt', 'Jij beslist wat blijft'];
 const opnieuw = 'Ik bouw en lever op wat we afspreken';
 
 // The loop in a 400×400 box: the circle, and each step's node on it (top, lower right, lower left).

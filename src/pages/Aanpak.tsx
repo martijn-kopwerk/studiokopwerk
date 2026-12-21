@@ -34,7 +34,7 @@ const stappen: [string, ReactNode][] = [
 const vragen: [string, ReactNode][] = [
   [
     'Waarom eerst een proefversie?',
-    'Je merkt pas of iets logisch is als je het gebruikt. Laat bijvoorbeeld een klant een factuur opzoeken in een eerste versie van je portaal. Als die op een andere plek zoekt dan we dachten, kunnen we het ontwerp nog makkelijk aanpassen.',
+    'Je merkt pas of iets logisch is als je het gebruikt. Laat bijvoorbeeld een klant een factuur opzoeken in een proefversie van je portaal. Als die op een andere plek zoekt dan we dachten, kunnen we het ontwerp nog makkelijk aanpassen.',
   ],
   [
     'Moet ik verstand hebben van AI?',
@@ -43,7 +43,7 @@ const vragen: [string, ReactNode][] = [
   [
     'Wat gebeurt er met mijn gegevens?',
     <>
-      Voor de proefversie gebruik ik verzonnen gegevens. Wil je later met echte klantgegevens werken? Dan bespreken we eerst wat daarvoor nodig is. Hoe ik met je mail en met AI omga, lees je bij{' '}
+      Voor de proefversie gebruik ik verzonnen gegevens. Wil je later met echte klantgegevens werken? Dan bespreken we eerst wat daarvoor nodig is. De AI die ik gebruik, traint er niet mee. Hoe ik met je mail en met AI omga, lees je bij{' '}
       <Link href="/privacy" className="underline underline-offset-4">
         privacy
       </Link>
@@ -52,7 +52,7 @@ const vragen: [string, ReactNode][] = [
   ],
   [
     'Wanneer kan ik ermee werken?',
-    'In de offerte staat de planning. Daarin lees je wanneer je de eerste versie kunt proberen en wanneer ik het afgesproken werk oplever.',
+    'In de offerte staat de planning. Daarin lees je wanneer je de proefversie kunt proberen en wanneer ik het afgesproken werk oplever.',
   ],
   [
     'Wat krijg ik bij de overdracht?',

@@ -131,11 +131,9 @@ describe('privacy', () => {
     for (const service of ['ChatGPT van OpenAI', 'Gemini van Google', 'Claude van Anthropic', 'AI van Microsoft']) {
       expect(html).toContain(service);
     }
-    expect(html).toContain('OpenAI en Google gebruiken mijn gesprekken in ChatGPT en Gemini');
-    expect(html).toContain('niet om hun AI-modellen te trainen');
-    for (const path of ['/privacy', '/aanpak']) {
-      expect(render(path).html).not.toMatch(/traint (er )?niet mee|traint niet met je gegevens/);
-    }
+    // Martijn, 21 Dec 2026: none of the AI services he uses trains on his data
+    expect(html).toContain('Geen van deze diensten traint zijn AI met je gegevens.');
+    expect(render('/aanpak').html).toContain('De AI die ik gebruik, traint er niet mee.');
     expect(head).toContain('<link rel="canonical" href="https://www.studiokopwerk.nl/privacy" />');
     expect(render('/').html).toMatch(/<a[^>]*href="\/privacy"/);
   });

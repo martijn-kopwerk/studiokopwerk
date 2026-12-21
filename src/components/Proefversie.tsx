@@ -3,13 +3,13 @@ import { Icon } from './ui/Icon';
 import { cn } from '../lib/utils';
 
 const scores = [
-  { label: 'Werkplek', value: '8,2', delta: '+0,4', line: '0,22 14,17 28,19 42,11 56,14 70,7 84,9 98,3',
+  { label: 'Werkplek', value: '82', delta: '+4', line: '0,22 14,17 28,19 42,11 56,14 70,7 84,9 98,3',
     title: 'Sneller aan de slag', detail: 'Sinds de laatste update starten de laptops gemiddeld twee minuten sneller op.',
     question: 'Merken de mensen die thuiswerken dat ook?' },
-  { label: 'Support', value: '7,6', delta: '+0,2', line: '0,20 14,17 28,9 42,14 56,8 70,12 84,6 98,8',
+  { label: 'Support', value: '76', delta: '+2', line: '0,20 14,17 28,9 42,14 56,8 70,12 84,6 98,8',
     title: 'Een goede eerste dag', detail: 'Vooral nieuwe medewerkers zijn blij met de hulp bij het instellen van hun laptop.',
     question: 'Welke uitleg hielp hen het meest?' },
-  { label: 'Samenwerken', value: '5,4', delta: '−1,3', line: '0,6 14,8 28,4 42,10 56,9 70,16 84,13 98,23',
+  { label: 'Samenwerken', value: '54', delta: '−13', line: '0,6 14,8 28,4 42,10 56,9 70,16 84,13 98,23',
     title: 'Het geluid valt weg', detail: 'Bij 12 van de 16 meldingen over slecht geluid tijdens het videobellen gaat het om dezelfde vergaderruimte.',
     question: 'Wie kan vandaag de microfoon in kamer 2 testen?' },
 ];
@@ -33,7 +33,7 @@ function Dashboard() {
     const score = scores[selected];
     return (
       <>
-        <p>{score.label} · {score.value} op 10</p>
+        <p>{score.label} · {score.value} van de 100</p>
         <h3 className={heading}>{score.title}</h3>
         <p>{score.detail}</p>
         <p className="font-medium">{score.question}</p>
@@ -47,7 +47,7 @@ function Dashboard() {
   return (
     <>
       <h3 className={heading}>Waarom daalt de score?</h3>
-      <p>Je collega’s geven samenwerken een 5,4. Vorige maand was dat nog een 6,7.</p>
+      <p>Je collega’s geven samenwerken 54 van de 100 punten. Vorige maand was dat nog 67.</p>
       <div className="divide-y divide-slate-200 dark:divide-white/15">
         {scores.map((score, i) => {
           const down = score.delta.startsWith('−');
@@ -126,6 +126,8 @@ function Offerte() {
               <span>{extraCourier ? 'Bezorgen · 2 bezorgers' : 'Bezorgen'}</span><span className="text-right">{euro.format(delivery)}</span>
             </div>
             <div className="flex justify-between gap-2 border-t border-slate-200 dark:border-white/20 pt-3 font-semibold text-lg"><span>Totaal</span><span>{total}</span></div>
+            {/* Announce only what changed, not the whole panel, when the number of people changes */}
+            <p className="sr-only" aria-live="polite">{count} personen, totaal {total}</p>
           </>
         )}
         {step === 'antwoord' && (
@@ -202,7 +204,7 @@ export function Proefversie() {
             </button>
           ))}
         </div>
-        <div aria-live="polite" aria-atomic="true" className="flex flex-col justify-center gap-5 sm:min-h-[23rem] p-4 min-[390px]:p-5 sm:p-7 text-sm leading-relaxed">
+        <div className="flex flex-col justify-center gap-5 sm:min-h-[23rem] p-4 min-[390px]:p-5 sm:p-7 text-sm leading-relaxed">
           <Example />
         </div>
       </div>

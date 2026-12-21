@@ -83,7 +83,7 @@ export function KnelpuntSchets({ naam, className }: { naam: SchetsNaam; classNam
   const [trying, setTrying] = useState(false);
   const schets = schetsen[naam];
   return (
-    <figure className={cn('w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900 p-4 sm:px-6', className)}>
+    <figure className={cn('w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 p-4 sm:px-6', className)}>
       <button type="button" aria-expanded={trying} onClick={() => setTrying(!trying)}
         className="group block w-full text-sm font-medium text-left">
         <span className="flex items-center justify-between gap-2 min-h-11">

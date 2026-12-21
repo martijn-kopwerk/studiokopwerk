@@ -50,7 +50,7 @@ export function Privacy() {
           Wat ik bewaar
         </h1>
         <Typography variant="lead" className="max-w-xl text-xl sm:text-2xl md:text-2xl lg:text-2xl text-pretty">
-          De voorbeelden op deze site kun je proberen zonder je naam of mailadres in te vullen.
+          Zo weinig mogelijk. Deze site volgt je niet.
         </Typography>
       </div>
 
@@ -58,7 +58,8 @@ export function Privacy() {
       <div data-tekentafel-vertex aria-hidden="true" className="h-28 sm:h-12 shrink-0" />
 
       <Part id="site" title="Als je rondkijkt">
-        <p>Ik gebruik geen volgcookies, tel geen bezoekers en toon geen advertenties. De voorbeelden werken in je browser. Verander je bijvoorbeeld het aantal mensen in de offerte, dan krijg ik die keuze niet te zien.</p>
+        <p>Ik gebruik geen volgcookies, tel geen bezoekers en toon geen advertenties. De voorbeelden werken in je browser. Verander je bijvoorbeeld het aantal mensen in de offerte, dan krijg ik die keuze niet te zien. Je hoeft nergens je naam of mailadres in te vullen.</p>
+        <p>Er laadt niets van andere partijen: ook de lettertypen staan op dezelfde server als de site.</p>
         <p>Kies je voor een lichte of donkere weergave? Je browser onthoudt die keuze op je apparaat.</p>
       </Part>
 
@@ -68,14 +69,14 @@ export function Privacy() {
       </Part>
 
       <Part id="microsoft" title="Waar je gegevens terechtkomen">
-        <p>De website draait op Microsoft Azure. Om de pagina te tonen ontvangt de server je IP-adres, informatie over je browser en de pagina die je opvraagt. Voor mijn mail gebruik ik Microsoft 365.</p>
+        <p>De website draait op Microsoft Azure. Om de pagina te tonen ontvangt de server je IP-adres, informatie over je browser en de pagina die je opvraagt. Voor mijn mail gebruik ik Microsoft 365. Microsoft verwerkt die gegevens alleen voor mij.</p>
       </Part>
 
-      <Part id="ai" title="Hoe ik AI gebruik">
+      <Part id="ai" title="De AI die ik gebruik, traint niet met je gegevens">
         <p>Ik gebruik ChatGPT van OpenAI, Gemini van Google, Claude van Anthropic en AI van Microsoft. Ze helpen me bijvoorbeeld bij het uitwerken van een ontwerp of het schrijven van een eerste antwoord op een mail.</p>
-        <p>Gebruik ik AI om je mail te beantwoorden, dan kan de aanbieder de inhoud van je bericht verwerken. Ik lees je mail zelf en controleer het antwoord voordat ik het verstuur.</p>
-        <p>OpenAI en Google gebruiken mijn gesprekken in ChatGPT en Gemini voor Studio Kopwerk niet om hun AI-modellen te trainen.</p>
-        <p>Voor een proefversie gebruik ik verzonnen gegevens. Stuur me een voorbeeld zonder namen of andere herkenbare gegevens van je klanten. Ik verkoop je gegevens niet.</p>
+        <p>Geen van deze diensten traint zijn AI met je gegevens. Ze verwerken je gegevens alleen voor mij.</p>
+        <p>Gebruik ik AI om je mail te beantwoorden, dan verwerkt de aanbieder de inhoud van je bericht, onder dezelfde afspraken. Ik lees je mail zelf en controleer het antwoord voordat ik het verstuur.</p>
+        <p>Voor een proefversie gebruik ik verzonnen gegevens. Stuur me een voorbeeld zonder namen of andere herkenbare gegevens van je klanten. Ik verkoop je gegevens niet en deel ze alleen met de diensten op deze pagina.</p>
       </Part>
 
       <Part id="rechten" title="Inzien, aanpassen of verwijderen">
