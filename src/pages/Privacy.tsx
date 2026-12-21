@@ -74,7 +74,7 @@ export function Privacy() {
       <Part id="ai" title="Hoe ik AI gebruik">
         <p>Ik gebruik ChatGPT van OpenAI, Gemini van Google, Claude van Anthropic en AI van Microsoft. Ze helpen me bijvoorbeeld bij het uitwerken van een ontwerp of het schrijven van een eerste antwoord op een mail.</p>
         <p>Gebruik ik AI om je mail te beantwoorden, dan kan de aanbieder de inhoud van je bericht verwerken. Ik lees je mail zelf en controleer het antwoord voordat ik het verstuur.</p>
-        <p>Of een aanbieder de ingevoerde gegevens ook mag gebruiken om AI te trainen, hangt af van de dienst, het account en de instellingen.</p>
+        <p>OpenAI en Google gebruiken mijn gesprekken in ChatGPT en Gemini voor Studio Kopwerk niet om hun AI-modellen te trainen.</p>
         <p>Voor een proefversie gebruik ik verzonnen gegevens. Stuur me een voorbeeld zonder namen of andere herkenbare gegevens van je klanten. Ik verkoop je gegevens niet.</p>
       </Part>
 
