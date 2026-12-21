@@ -77,7 +77,8 @@ export function KnelpuntKiezer() {
   const id = useId();
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-16 text-slate-900 dark:text-white">
-      <div>
+      {/* The list lies on the drafting table like a sheet: the K's lines run behind it, not through the text */}
+      <div className="relative bg-slate-50/90 dark:bg-kopwerk-dark/90">
         <div className="hidden lg:block">
           {knelpunten.map((item, index) => (
             <button type="button" key={item.schets} aria-pressed={selected === index} aria-controls={id}
