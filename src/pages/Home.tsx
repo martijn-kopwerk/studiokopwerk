@@ -169,9 +169,8 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>Stel, je klant mailt dat er drie mensen extra komen lunchen. Moet je dan de hele offerte opnieuw maken?</p>
-        <p>In de proefversie verander je het aantal en rekent de offerte mee. Dan zeg je ineens dat er vanaf twintig lunches een tweede bezorger mee moet. Precies daarom laat ik je zo vroeg meekijken.</p>
-        <p>Ik bouw die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches. Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
+        <p>In de proefversie verander je het aantal lunches en rekent de offerte mee. Zeg je dan dat er vanaf twintig lunches een tweede bezorger mee moet, dan bouw ik die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches.</p>
+        <p>Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
         <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
 

@@ -11,7 +11,7 @@ import { hairline, raster } from '../lib/raster';
 import { cn } from '../lib/utils';
 
 // The stops the amber dot travels past while you read, in document order.
-const STOP = { verloop: 0, training: 1, vragen: 2, werkwijze: 3 } as const;
+const STOP = { verloop: 0, training: 1, vragen: 2, werkwijze: 3, waarom: 4 } as const;
 
 // How an opdracht goes, in the order it happens.
 const stappen: [string, ReactNode][] = [
@@ -125,7 +125,7 @@ export function Aanpak() {
       <div data-tekentafel-vertex aria-hidden="true" className="h-12 sm:h-12 shrink-0" />
 
       <div className="sm:ml-14 mb-8 text-slate-800 dark:text-slate-200">
-        <a href="#ai-training" className="underline underline-offset-4">Direct naar AI-hulp en training ↓</a>
+        <a href="#ai-training" className="inline-flex items-center min-h-11 underline underline-offset-4">Direct naar AI-hulp en training ↓</a>
       </div>
       <Chapter
         id="verloop"
@@ -210,6 +210,20 @@ export function Aanpak() {
             'Zo gaat elke opdracht. Ook deze site is zo gemaakt.'
           )}
         </p>
+      </Chapter>
+
+      {/* The visie from the positionering, as written (design system: Aanpak ends with "Waarom zo") */}
+      <Chapter
+        id="waarom"
+        number="05"
+        label="Waarom zo"
+        title="Techniek is pas goed als mensen er beter van worden"
+        zoneRef={zone(STOP.waarom)}
+        markerRef={stop(STOP.waarom)}
+      >
+        <p>Iets maken is nog nooit zo makkelijk geweest. Een tekst, een programma, een eerste versie: met AI staat het er in een middag.</p>
+        <p>Toch wordt het werk daar niet vanzelf beter van, zeker niet voor de mensen die ermee moeten werken. Er komen meer schermen en meer stappen bij. Mensen passen zich aan de techniek aan.</p>
+        <p>Volgens ons hoort het andersom: techniek moet het werk rustiger, duidelijker en fijner maken. Het echte werk is zien wat ertoe doet en de rest durven weglaten. Dat zie je het snelst door het te maken, samen met de mensen voor wie het is.</p>
       </Chapter>
 
     </main>
