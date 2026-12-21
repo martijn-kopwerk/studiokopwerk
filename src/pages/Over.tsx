@@ -64,7 +64,7 @@ export function Over() {
           <a
             href="https://www.linkedin.com/in/martijnfieten/"
             rel="me"
-            className="self-start text-sm font-medium tracking-wide-sm text-slate-900 dark:text-white underline underline-offset-4"
+            className="self-start inline-flex items-center min-h-11 text-sm font-medium tracking-wide-sm text-slate-900 dark:text-white underline underline-offset-4"
           >
             Bekijk mijn LinkedIn
           </a>
