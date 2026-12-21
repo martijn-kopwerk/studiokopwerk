@@ -2,11 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { action, choice, line, subtle, title } from './ui';
 
 const parts = [
-  'Net bij Jansen geweest.',
-  'Vijfentachtig vierkante meter muren schilderen.',
-  'Ook de kozijnen. Het plafond doen ze zelf.',
-  'Liefst voor de kerst.',
+  { start: 0, text: 'Oké, ik kom net bij de familie Jansen vandaan.' },
+  { start: 3.65, text: 'Ze willen de hele woonkamer geschilderd hebben,' },
+  { start: 6.67, text: 'zo’n vijftig vierkante meter.' },
+  { start: 9.16, text: 'O ja, de kozijnen moesten ook meegenomen worden.' },
+  { start: 13.39, text: 'En het plafond doen ze zelf.' },
+  { start: 16.2, text: 'O ja, en alles willen ze graag voor de kerst afgerond hebben.' },
 ];
+const finished = parts.length + 1;
+const waveform = [12, 16, 12, 16, 12, 15, 13, 14, 12, 12, 17, 16, 15, 12, 11, 12, 3, 16, 7, 12, 16, 6, 2, 16, 16, 18, 12, 12, 16, 5, 15, 16, 6, 2, 12, 16, 16, 17, 10, 2, 2, 16, 16, 16, 14, 15, 14, 12, 10, 6];
 const money = new Intl.NumberFormat('nl-NL', {
   style: 'currency',
   currency: 'EUR',
@@ -16,58 +20,52 @@ export function Offerte() {
   const [step, setStep] = useState(0);
   const [silent, setSilent] = useState(false);
   const [frames, setFrames] = useState(0);
-  const [area, setArea] = useState(85);
+  const [area, setArea] = useState(50);
   const [mail, setMail] = useState(false);
   const playing = step > 0 && step <= parts.length;
-  const session = useRef(0);
-  const timer = useRef(0);
-  function stop() {
-    session.current++;
-    window.clearTimeout(timer.current);
-    if (window.speechSynthesis?.speaking) window.speechSynthesis.cancel();
-  }
+  const audio = useRef<HTMLAudioElement>(null);
+  const [progress, setProgress] = useState(0);
+
   useEffect(() => {
-    window.speechSynthesis?.getVoices();
-    return stop;
+    return () => {
+      audio.current?.pause();
+      audio.current = null;
+    };
   }, []);
+
+  function finish() {
+    audio.current?.pause();
+    audio.current = null;
+    setStep(finished);
+    setProgress(1);
+  }
+
   function play() {
-    stop();
     setMail(false);
     setFrames(0);
-    setArea(85);
-    const id = session.current;
-    const synth = window.speechSynthesis;
-    const voice = synth?.getVoices().find((v) => v.localService && /^nl/i.test(v.lang));
-    setSilent(!voice);
-    function read(i: number) {
-      if (id !== session.current) return;
-      setStep(i + 1);
-      if (i === parts.length) return;
-      let done = false;
-      const next = () => {
-        if (done || id !== session.current) return;
-        done = true;
-        window.clearTimeout(timer.current);
-        read(i + 1);
-      };
-      timer.current = window.setTimeout(next, voice ? 6000 : 1900);
-      if (voice) {
-        const msg = new SpeechSynthesisUtterance(parts[i]);
-        msg.voice = voice;
-        msg.lang = voice.lang;
-        msg.onend = next;
-        msg.onerror = () => {
-          if (id === session.current) {
-            setSilent(true);
-            window.clearTimeout(timer.current);
-            timer.current = window.setTimeout(next, 1900);
-          }
-        };
-        synth.speak(msg);
-      }
-    }
-    read(0);
+    setArea(50);
+    setSilent(false);
+    setProgress(0);
+    setStep(1);
+    const memo = new Audio('/audio/kopwerk-offertememo.mp3');
+    audio.current = memo;
+    memo.ontimeupdate = () => {
+      if (audio.current !== memo) return;
+      setStep(parts.filter((part) => part.start <= memo.currentTime).length);
+      if (memo.duration) setProgress(memo.currentTime / memo.duration);
+    };
+    memo.onended = () => {
+      if (audio.current === memo) finish();
+    };
+    const failed = () => {
+      if (audio.current !== memo) return;
+      setSilent(true);
+      finish();
+    };
+    memo.onerror = failed;
+    void memo.play().catch(failed);
   }
+
   const total = area * 24 + frames * 90;
   const cost = area * 16 + frames * 70;
   return (
@@ -76,12 +74,7 @@ export function Offerte() {
       <div className="rounded-xl bg-slate-950 text-white p-3 space-y-3">
         <button
           className="flex items-center gap-3 w-full min-h-11"
-          onClick={() => {
-            if (playing) {
-              stop();
-              setStep(5);
-            } else play();
-          }}
+          onClick={playing ? finish : play}
         >
           <span className="bg-amber-400 text-slate-950 rounded-lg p-3 font-semibold">
             {playing ? 'Sla over' : step ? 'Opnieuw' : 'Speel af'}
@@ -92,15 +85,14 @@ export function Offerte() {
             viewBox="0 0 200 40"
             preserveAspectRatio="none"
           >
-            {Array.from({ length: 50 }, (_, i) => {
-              const h = 3 + Math.round(15 * Math.abs(Math.sin(i * 17) * Math.cos(i / 6)));
+            {waveform.map((h, i) => {
               return (
                 <path
                   key={i}
                   d={'M' + (2 + i * 4) + ' ' + (20 - h) + 'v' + 2 * h}
                   strokeWidth="2"
                   stroke="currentColor"
-                  className={i < step * 12.5 ? 'text-amber-400' : 'text-slate-400'}
+                  className={i < progress * waveform.length ? 'text-amber-400' : 'text-slate-400'}
                 />
               );
             })}
@@ -108,24 +100,25 @@ export function Offerte() {
         </button>
         <p>
           {parts.map((p, i) => (
-            <span key={p} className={i === step - 1 ? 'text-amber-300' : ''}>
-              {p}{' '}
+            <span key={p.start} className={i === step - 1 ? 'text-amber-300' : ''}>
+              {p.text}{' '}
             </span>
           ))}
         </p>
-        {silent && <p className="text-xs">Geen Nederlandse stem beschikbaar. Lees mee.</p>}
+        {silent && <p className="text-xs">Afspelen lukt niet. Je kunt het bericht hierboven lezen.</p>}
       </div>
       {!step && (
-        <button className={choice} onClick={() => setStep(5)}>
+        <button className={choice} onClick={finish}>
           Bekijk meteen de offerte
         </button>
       )}
       {step > 0 && (
         <div className="space-y-3 tabular-nums">
-          <p className="font-semibold">Familie Jansen {step >= 4 && '· Voor de kerst'}</p>
-          {step >= 2 && (
+          <p className="font-semibold">Familie Jansen {step >= 6 && '· Gewenst vóór de kerst'}</p>
+          {step >= 3 && <p className={subtle}>Controleer of de 50 m² over de muren gaat.</p>}
+          {step >= 3 && (
             <label className="block">
-              Muren · {area} m² × € 24
+              Muren woonkamer · {area} m² × € 24
               <input
                 disabled={playing}
                 className="block w-full accent-amber-500 h-8"
@@ -137,7 +130,7 @@ export function Offerte() {
               />
             </label>
           )}
-          {step >= 3 && (
+          {step >= 4 && (
             <label className={line}>
               Kozijnen · € 90 per stuk
               <select
@@ -154,6 +147,7 @@ export function Offerte() {
               </select>
             </label>
           )}
+          {step >= 5 && <p>Plafond · doet de familie zelf</p>}
         </div>
       )}
       {!playing && step > 0 && (
@@ -178,13 +172,13 @@ export function Offerte() {
               {frames
                 ? 'voor ' +
                   area +
-                  ' m² muren en ' +
+                  ' m² aan muren in de woonkamer en ' +
                   frames +
                   ' ' +
                   (frames === 1 ? 'kozijn' : 'kozijnen') +
                   ' kom ik uit op ' +
                   money.format(total) +
-                  ' exclusief btw. Ik kijk of het voor de kerst lukt.'
+                  ' exclusief btw. Ik kijk of ik het schilderwerk voor de kerst kan afronden.'
                 : 'hoeveel kozijnen mag ik meerekenen? Dan maak ik de offerte voor het schilderwerk af.'}{' '}
               Het plafond laten we zoals afgesproken aan jullie over.
             </p>
