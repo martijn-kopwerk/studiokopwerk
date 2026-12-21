@@ -61,13 +61,6 @@ export function Over() {
           <p className="max-w-sm text-sm leading-relaxed tracking-wide-sm text-subtle dark:text-slate-400 text-pretty">
             Ik woon in Haren, net onder Groningen. Ik kom in heel Nederland bij ondernemers langs.
           </p>
-          <a
-            href="https://www.linkedin.com/in/martijnfieten/"
-            rel="me"
-            className="self-start text-sm font-medium tracking-wide-sm text-slate-900 dark:text-white underline underline-offset-4"
-          >
-            Bekijk mijn LinkedIn
-          </a>
         </div>
       </div>
 

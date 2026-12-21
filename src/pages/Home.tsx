@@ -166,7 +166,7 @@ export function Home() {
         markerRef={stop(STOP.martijn)}
       >
         <p>Een collega van me maakte elke week dezelfde rapportages. Toen ik de computer dat werk liet doen, hield hij ineens een hele dag over.</p>
-        <p>Ik ben Martijn Fieten. Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Inmiddels werk ik ruim vijftien jaar aan digitale dienstverlening.</p>
+        <p>Ik ben Martijn. Ik ben opgeleid als leraar en studeerde daarna onderwijskunde. Inmiddels werk ik ruim vijftien jaar aan digitale dienstverlening.</p>
         <p>Het liefst schuif ik even bij je aan. Zodra je zegt ‘dan zet ik dit nog even in Excel’ word ik nieuwsgierig.</p>
         <NextLink className="self-start" href="/over">Meer over mij</NextLink>
       </Block>
