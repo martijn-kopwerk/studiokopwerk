@@ -3,14 +3,15 @@ import { action, choice, line, subtle, title } from './ui';
 
 const parts = [
   { start: 0, text: 'Oké, ik kom net bij de familie Jansen vandaan.' },
-  { start: 3.65, text: 'Ze willen de hele woonkamer geschilderd hebben,' },
-  { start: 6.67, text: 'zo’n vijftig vierkante meter.' },
-  { start: 9.16, text: 'O ja, de kozijnen moesten ook meegenomen worden.' },
-  { start: 13.39, text: 'En het plafond doen ze zelf.' },
-  { start: 16.2, text: 'O ja, en alles willen ze graag voor de kerst afgerond hebben.' },
+  { start: 3.52, text: 'Ze willen dus de hele woonkamer geschilderd hebben,' },
+  { start: 6.54, text: 'dat is zo’n vijfentachtig vierkante meter.' },
+  { start: 9.55, text: 'De kozijnen moesten ook meegenomen worden, ja.' },
+  { start: 12.82, text: 'Plafond doen ze zelf.' },
+  { start: 14.72, text: 'En, o ja, het moet voor kerst afgerond worden.' },
 ];
 const finished = parts.length + 1;
-const waveform = [12, 16, 12, 16, 12, 15, 13, 14, 12, 12, 17, 16, 15, 12, 11, 12, 3, 16, 7, 12, 16, 6, 2, 16, 16, 18, 12, 12, 16, 5, 15, 16, 6, 2, 12, 16, 16, 17, 10, 2, 2, 16, 16, 16, 14, 15, 14, 12, 10, 6];
+const memoArea = 85;
+const waveform = [12, 17, 15, 16, 15, 16, 15, 14, 14, 14, 15, 16, 15, 17, 16, 15, 15, 15, 14, 16, 15, 14, 14, 15, 9, 8, 15, 17, 16, 15, 15, 16, 12, 7, 12, 16, 17, 16, 14, 9, 16, 17, 14, 15, 16, 15, 14, 13, 10, 2];
 const money = new Intl.NumberFormat('nl-NL', {
   style: 'currency',
   currency: 'EUR',
@@ -20,7 +21,7 @@ export function Offerte() {
   const [step, setStep] = useState(0);
   const [silent, setSilent] = useState(false);
   const [frames, setFrames] = useState(0);
-  const [area, setArea] = useState(50);
+  const [area, setArea] = useState(memoArea);
   const [mail, setMail] = useState(false);
   const playing = step > 0 && step <= parts.length;
   const audio = useRef<HTMLAudioElement>(null);
@@ -43,11 +44,11 @@ export function Offerte() {
   function play() {
     setMail(false);
     setFrames(0);
-    setArea(50);
+    setArea(memoArea);
     setSilent(false);
     setProgress(0);
     setStep(1);
-    const memo = new Audio('/audio/kopwerk-offertememo.mp3');
+    const memo = new Audio('/audio/kopwerk-offertememo.mp3?v=2');
     audio.current = memo;
     memo.ontimeupdate = () => {
       if (audio.current !== memo) return;
@@ -115,7 +116,7 @@ export function Offerte() {
       {step > 0 && (
         <div className="space-y-3 tabular-nums">
           <p className="font-semibold">Familie Jansen {step >= 6 && '· Gewenst vóór de kerst'}</p>
-          {step >= 3 && <p className={subtle}>Controleer of de 50 m² over de muren gaat.</p>}
+          {step >= 3 && <p className={subtle}>Controleer of de {memoArea} m² over de muren gaat.</p>}
           {step >= 3 && (
             <label className="block">
               Muren woonkamer · {area} m² × € 24
