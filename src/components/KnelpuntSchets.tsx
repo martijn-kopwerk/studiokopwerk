@@ -88,7 +88,7 @@ export function KnelpuntSchets({ naam, className }: { naam: SchetsNaam; classNam
         className="group block w-full text-sm font-medium text-left">
         <span className="flex items-center justify-between gap-2 min-h-11">
           {trying ? 'Terug naar de schets' : 'Probeer het uit'}
-          <span className="grid place-items-center size-8 rounded-lg bg-amber-400 group-hover:bg-amber-300 text-slate-950">
+          <span className="grid place-items-center size-8 rounded-lg bg-slate-900 group-hover:bg-slate-700 text-white dark:bg-white dark:group-hover:bg-slate-200 dark:text-slate-950">
             <Icon name={trying ? 'restart' : 'arrow-right'} />
           </span>
         </span>
