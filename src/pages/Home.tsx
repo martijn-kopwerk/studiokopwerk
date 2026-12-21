@@ -96,7 +96,7 @@ export function Home() {
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Je klant heeft alles al gemaild. Waarom zou je het nog een keer overtypen?
+                Je monteur meldt zich ziek. Vier klanten rekenen op je. Wie kan waarheen?
               </Typography>
               <Typography variant="sublead" className="max-w-md text-pretty">
                 Ik ontwerp en bouw websites en klantportalen. Ik automatiseer terugkerend werk en geef praktische AI-trainingen aan teams.
@@ -169,7 +169,7 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>In de proefversie verander je het aantal lunches en rekent de offerte mee. Zeg je dan dat er vanaf twintig lunches een tweede bezorger mee moet, dan bouw ik die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches.</p>
+        <p>Je verdeelt de afspraken van je zieke monteur. Dan zeg je ineens dat je bij spoed altijd iemand vrij wilt houden. Precies daarom laat ik je zo vroeg meekijken. Ik voeg de optie ‘Uitstellen’ toe. Probeer het bovenaan eens. Wie heeft er nu een ochtend vrij?</p>
         <p>Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
         <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
