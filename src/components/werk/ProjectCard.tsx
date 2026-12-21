@@ -268,7 +268,7 @@ export function ProjectSteps({ project }: { project: Project }) {
   );
 }
 
-/** What the client said: the first quote large, a second one smaller below it. */
+/** What the client said: the first quote large, a second one smaller below it; a speaker's name once per run of their quotes. */
 export function ProjectQuotes({ project }: { project: Project }) {
   const quotes = project.quotes;
   if (!quotes) return null;
@@ -286,10 +286,13 @@ export function ProjectQuotes({ project }: { project: Project }) {
           >
             “{item.quote}”
           </blockquote>
-          <figcaption className={meta}>
-            {item.name}
-            {item.role && ` • ${item.role}`}
-          </figcaption>
+          {/* Two quotes by the same person: their name once, below the last */}
+          {(quotes[index + 1]?.name !== item.name || quotes[index + 1]?.role !== item.role) && (
+            <figcaption className={meta}>
+              {item.name}
+              {item.role && ` • ${item.role}`}
+            </figcaption>
+          )}
         </figure>
       ))}
     </div>
