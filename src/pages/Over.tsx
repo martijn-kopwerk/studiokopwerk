@@ -94,7 +94,7 @@ export function Over() {
 
       <Row id="verwachten" title="Je hebt direct contact met mij">
         <p>
-          Je hoeft nog geen plan te hebben. Vertel me gewoon wat je gisteren aan het doen was toen je dacht dat het toch makkelijker moest kunnen.
+          Ik schuif bij je aan om te zien hoe je werkt. Daarna ontwerp en bouw ik ook zelf. Als je tijdens het proberen iets mist, vertel je dat dus rechtstreeks aan degene die het kan aanpassen.
         </p>
         <p>Ik neem weinig opdrachten tegelijk aan. Je mail komt bij mij binnen en ik lees hem zelf.</p>
       </Row>

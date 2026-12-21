@@ -75,12 +75,14 @@ function Dashboard() {
 
 const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
 const lunchPrice = 12.5;
-const delivery = 15;
+const deliveryPrice = 15;
 const originalCount = 18;
 
 function Offerte() {
   const [count, setCount] = useState(originalCount);
   const [step, setStep] = useState<'mail' | 'offerte' | 'antwoord'>('mail');
+  const extraCourier = count >= 20;
+  const delivery = extraCourier ? 2 * deliveryPrice : deliveryPrice;
   const total = euro.format(count * lunchPrice + delivery);
   const next = { mail: 'offerte', offerte: 'antwoord', antwoord: 'mail' } as const;
   const labels = { mail: 'Maak een offerte', offerte: 'Bekijk je antwoord', antwoord: 'Opnieuw proberen' };
@@ -103,7 +105,7 @@ function Offerte() {
               </div>
               <p className="text-[0.9375rem] sm:text-base leading-relaxed">Hoi, kunnen jullie vrijdag om <Mark>12 uur</Mark> een lunch bezorgen voor <Mark>18 mensen</Mark> in <Mark>Haren</Mark>? Wat kost dat inclusief bezorgen?</p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">€ 12,50 per lunch · € 15 bezorgkosten</p>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">€ 12,50 per lunch · Bezorging € 15, vanaf 20 lunches € 30</p>
           </>
         )}
         {step === 'offerte' && (
@@ -118,9 +120,10 @@ function Offerte() {
                 <button aria-label="Eén persoon meer" className={quantityButton} disabled={count >= 99} onClick={() => setCount(count + 1)}>+</button>
               </div>
             </div>
+            <p className="text-xs text-subtle dark:text-slate-300">{extraCourier ? 'Vanaf 20 lunches gaat er een tweede bezorger mee.' : 'Probeer eens 21 personen. Wat gebeurt er met de bezorgkosten?'}</p>
             <div className="grid grid-cols-[1fr_auto] gap-2 tabular-nums">
               <span>{count} × € 12,50</span><span className="text-right">{euro.format(count * lunchPrice)}</span>
-              <span>Bezorgen</span><span className="text-right">{euro.format(delivery)}</span>
+              <span>{extraCourier ? 'Bezorgen · 2 bezorgers' : 'Bezorgen'}</span><span className="text-right">{euro.format(delivery)}</span>
             </div>
             <div className="flex justify-between gap-2 border-t border-slate-200 dark:border-white/20 pt-3 font-semibold text-lg"><span>Totaal</span><span>{total}</span></div>
           </>

@@ -95,7 +95,7 @@ export function Werk() {
           </h1>
         </div>
         <Typography variant="body" className="max-w-md tracking-wide-sm text-pretty">
-          Hoe weet je waar je team tegenaan loopt? Wie zet je in de spits als er iemand afbelt? En wat had je ook alweer met die klant afgesproken?
+          Voor XLABS leverde ik een nieuw portaal op. Voor mijn voetbalclub test ik een manier om de opstelling te maken. En voor mijn eigen bedrijf bracht ik mail, klanten en offertes bij elkaar.
         </Typography>
       </div>
 
@@ -259,7 +259,7 @@ export function Werk() {
             Op de tekentafel
           </h2>
           <p className="text-base leading-relaxed tracking-wide-sm text-slate-700 dark:text-slate-300 text-pretty">
-            Ik heb ruimte voor een nieuwe opdracht. Wat zou jij graag eens willen uitproberen?
+            Ik heb ruimte voor een nieuwe opdracht. Wat zou jij graag laten maken?
           </p>
         </div>
       </section>

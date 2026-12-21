@@ -19,6 +19,8 @@ describe('prerendering', () => {
     expect(html).toMatch(/<h1[^>]*>Zien wat wérkt<span[^>]*><span class="sr-only">.<\/span>/);
     expect(html).toContain('Probeer het zelf · Alle gegevens zijn verzonnen');
     expect(html).toContain('Van mail naar offerte');
+    expect(html).toContain('Ik ontwerp en bouw websites');
+    expect(html).toContain('Van idee tot oplevering.');
     expect(html).toContain('aria-label="Kies een voorbeeld"');
     expect(html.indexOf('id="proberen"')).toBeLessThan(html.indexOf('id="knelt"'));
     const ids = ['knelt', 'martijn', 'werkwijze'];
@@ -76,6 +78,8 @@ describe('aanpak', () => {
     expect(positions.every((position) => position >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
     expect(html).not.toContain('aria-labelledby="principes"');
+    expect(html).toContain('Ik bouw het af en lever het op');
+    expect(html).toContain('Spreken we alleen een proefversie af, dan stopt de opdracht daar.');
     expect(html).toContain('Jij kiest of je verder wilt');
     expect(html).not.toContain('online zetten');
     expect(html).not.toContain('prototype');

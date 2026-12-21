@@ -88,7 +88,7 @@ export const ContactCard: React.FC<ContactCardProps> = ({ isOpen, onClose }) => 
             Vertel waar het knelt.
           </DialogTitle>
           <DialogDescription className="text-lg text-slate-600 dark:text-slate-300">
-            Vertel kort wat je doet en wat je tijd kost. Je hoeft nog geen oplossing te weten.
+            Wat wil je laten maken? Als je dat nog niet precies weet, vertel dan waar je tegenaan loopt.
           </DialogDescription>
         </DialogHeader>
 

@@ -92,16 +92,16 @@ export function Home() {
                 />
               </span>
             </h1>
-            {/* What you can ask for: the solution as a proefversie you try yourself, made with AI. */}
+            {/* Lead with the finished product and explain why people try it along the way. */}
             <div className="flex flex-col items-start gap-3 sm:gap-4">
               <Typography
                 variant="lead"
                 className="max-w-2xl text-xl sm:text-2xl md:text-2xl lg:text-2xl leading-snug text-pretty text-slate-800 dark:text-slate-200"
               >
-                Je klant heeft het al gemaild. Waarom zou je het nog eens overtypen?
+                Ik ontwerp en bouw websites en klantportalen. Ook automatiseer ik werk dat je nu nog met de hand doet.
               </Typography>
               <Typography variant="sublead" className="max-w-md text-pretty">
-                Ik ben Martijn. Ik ontwerp websites en portalen en help ondernemers van dubbel werk af. Met AI maak ik een proefversie die je zelf kunt proberen.
+                Ik ben Martijn. Met een proefversie laat ik je al vroeg zien hoe je idee uitpakt. Je probeert het zelf en samen bepalen we wat ik verder bouw.
               </Typography>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function Home() {
           markerRef={stop(STOP.xlabs)}
         >
           <p>Stel, je medewerkers geven hun digitale werkplek 69 van de 100 punten. Komt dat door trage laptops? Of duurt het te lang voordat iemand van de helpdesk opneemt?</p>
-          <p>Voor XLABS ontwierp en bouwde ik de nieuwe versie van het EMC. Een leidinggevende kan nu vanaf die ene score doorklikken en zien waar het team tegenaan loopt. In december heb ik het opgeleverd.</p>
+          <p>Voor XLABS ontwierp en bouwde ik de nieuwe versie van het EMC. Een leidinggevende kan nu doorklikken en zien waar het team tegenaan loopt. In december leverde ik het portaal op.</p>
           <NextLink className="self-start" href="/werk#emc">Bekijk het werk voor XLABS</NextLink>
         </Block>
       )}
@@ -167,7 +167,7 @@ export function Home() {
 
       <Block
         id="werkwijze"
-        title="Eerst zelf proberen."
+        title="Van idee tot oplevering."
         display
         media={<Rondgang className="mx-auto lg:mx-0 lg:ml-auto" />}
         mediaSide="right"
@@ -175,9 +175,9 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>Het eerste gesprek is vrijblijvend. Samen kiezen we één stukje van je werk om uit te proberen. In de offerte zet ik wat ik maak, wat het kost en wanneer je het kunt proberen.</p>
-        <p>Na je akkoord bouw ik met AI een proefversie met verzonnen gegevens. Jij probeert die uit met je collega’s. Wat ontbreekt er nog? Wat kan er juist uit?</p>
-        <p>We stellen de proefversie bij zoals afgesproken. Wil je hem dagelijks gebruiken? Dan maken we daar aparte afspraken over.</p>
+        <p>Stel, je klant mailt dat er drie mensen extra komen lunchen. Moet je dan de hele offerte opnieuw maken?</p>
+        <p>In de eerste versie verander je het aantal en rekent de offerte mee. Dan zeg je ineens dat er vanaf twintig lunches een tweede bezorger mee moet. Precies daarom laat ik je zo vroeg meekijken.</p>
+        <p>Ik bouw die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches. Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
         <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
 
