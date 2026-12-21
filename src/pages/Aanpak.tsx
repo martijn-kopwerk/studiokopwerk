@@ -22,7 +22,7 @@ const stappen: [string, ReactNode][] = [
   ],
   [
     'Zelf proberen en samen bijstellen',
-    'Na je akkoord maak ik een proefversie met verzonnen gegevens. Probeer bijvoorbeeld eens wat er gebeurt als je bij een lunchbestelling van 18 naar 21 personen gaat. Rekent de offerte dan ook de extra bezorgkosten mee?',
+    'Na je akkoord maak ik een proefversie met verzonnen gegevens. Stel dat een monteur zich ziek meldt. Wie kan de afspraken overnemen? Je probeert de planning uit en vertelt me welke reistijd ik moet meerekenen.',
   ],
   [
     'Ik bouw het af en lever het op',

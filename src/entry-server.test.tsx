@@ -18,7 +18,10 @@ describe('prerendering', () => {
     // The full stop is the amber dot, but a real one for screen readers and search
     expect(html).toMatch(/<h1[^>]*>Zien wat wérkt<span[^>]*><span class="sr-only">.<\/span>/);
     expect(html).toContain('Probeer het zelf · Alle gegevens zijn verzonnen');
-    expect(html).toContain('Van mail naar offerte');
+    expect(html).toContain('Van spraakbericht naar offerte');
+    expect(html).toContain('Ziekmelding');
+    expect(html).toContain('Spraakmemo');
+    expect(html).toContain('Winst');
     expect(html).toContain('Ik ontwerp en bouw websites');
     expect(html.indexOf('Je klant heeft alles al gemaild')).toBeGreaterThan(0);
     expect(html.indexOf('Je klant heeft alles al gemaild')).toBeLessThan(html.indexOf('Ik ontwerp en bouw websites'));

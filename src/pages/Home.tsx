@@ -169,7 +169,7 @@ export function Home() {
         zoneRef={zone(STOP.werkwijze)}
         markerRef={stop(STOP.werkwijze)}
       >
-        <p>In de proefversie verander je het aantal lunches en rekent de offerte mee. Zeg je dan dat er vanaf twintig lunches een tweede bezorger mee moet, dan bouw ik die regel in. Probeer het bovenaan deze pagina maar eens met 21 lunches.</p>
+        <p>Je probeert de planning uit en zegt meteen dat de klant in Haren speciaal vrij heeft genomen. Precies daarom laat ik je zo vroeg meekijken. Ik voeg een keuze toe waarmee je die afspraak kunt laten doorgaan. Probeer het bovenaan bij ‘Ziekmelding’. Wie is er nu nog vrij voor spoed?</p>
         <p>Zo werken we toe naar een eindproduct dat past bij jouw bedrijf. Vooraf spreken we af wat ik oplever en wat het kost.</p>
         <NextLink className="self-start" href="/aanpak">Zo werken we samen</NextLink>
       </Block>
