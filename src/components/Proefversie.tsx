@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Planning } from './proef/Planning';
 import { Offerte } from './proef/Offerte';
-import { Portaal } from './proef/Portaal';
+import { Winst } from './proef/Winst';
 
-const examples = { Ziekmelding: Planning, Spraakmemo: Offerte, 'Klant belt': Portaal };
+const examples = { Spraakmemo: Offerte, Ziekmelding: Planning, Winst };
 type ExampleName = keyof typeof examples;
 
 export function Proefversie() {
-  const [example, choose] = useState<ExampleName>('Ziekmelding');
+  const [example, choose] = useState<ExampleName>('Spraakmemo');
   const Example = examples[example];
   return (
     <section
