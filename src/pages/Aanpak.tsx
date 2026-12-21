@@ -38,7 +38,7 @@ const vragen: [string, ReactNode][] = [
   ],
   [
     'Moet ik verstand hebben van AI?',
-    'Nee. Ook als je nog nooit met AI hebt gewerkt, kun je meedoen. We stemmen de oefeningen af op wat jij en je collega’s al kunnen.',
+    'Nee. Vertel me wat je wilt verbeteren of laat zien hoe je nu werkt. Dan kijken we samen wat je verder helpt en of AI daar iets aan toevoegt.',
   ],
   [
     'Wat gebeurt er met mijn gegevens?',
